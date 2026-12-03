@@ -381,16 +381,14 @@ html[data-theme="lawn"] .site-header { background: rgba(247,246,241,0.88); }
   overflow: hidden;
   border: 1px solid var(--border);
   background: var(--bg-elevated);
-  margin-bottom: 18px;
+  margin: 0 auto 18px;
+  max-width: 420px;
 }
 .featured-photo img {
   width: 100%;
-  max-height: 560px;
-  object-fit: contain;
+  height: auto;
   display: block;
-  margin: 0 auto;
 }
-@media (max-width: 560px) { .featured-photo img { max-height: 420px; } }
 .featured-photo__caption {
   margin: 0;
   padding: 14px 20px;
