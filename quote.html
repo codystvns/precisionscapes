@@ -135,9 +135,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </select>
               </div>
             </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="lotSize">Approximate Lot Size (optional)</label>
+                <input type="text" id="lotSize" name="lotSize" placeholder="e.g. quarter acre, half acre">
+              </div>
+              <div class="field">
+                <label for="lawnCondition">Current Condition</label>
+                <select id="lawnCondition" name="lawnCondition">
+                  <option value="">Select one</option>
+                  <option value="kept-up">Kept up / well-maintained</option>
+                  <option value="somewhat-overgrown">Somewhat overgrown</option>
+                  <option value="significantly-overgrown">Significantly overgrown or neglected</option>
+                </select>
+              </div>
+            </div>
             <div class="field">
-              <label for="lotSize">Approximate Lot Size (optional)</label>
-              <input type="text" id="lotSize" name="lotSize" placeholder="e.g. quarter acre, half acre">
+              <label for="lawnServices">Which Services Do You Need? (optional)</label>
+              <input type="text" id="lawnServices" name="lawnServices" placeholder="e.g. mowing, edging, blowing/cleanup, mulching, leaf removal">
             </div>
           </div>
 
@@ -152,13 +167,49 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </select>
               </div>
               <div class="field">
-                <label for="lightsAreas">Areas To Light</label>
-                <input type="text" id="lightsAreas" name="lightsAreas" placeholder="e.g. roofline, trees, bushes">
+                <label for="lightsStories">Home Height</label>
+                <select id="lightsStories" name="lightsStories">
+                  <option value="">Select one</option>
+                  <option value="one-story">One Story</option>
+                  <option value="two-story">Two Story</option>
+                  <option value="other">Other / Mixed</option>
+                </select>
               </div>
             </div>
-            <div class="price-note">
-              Christmas light booking for this season closes December 15th.
+            <div class="form-row">
+              <div class="field">
+                <label for="lightsRoofType">Roofline Material (optional)</label>
+                <select id="lightsRoofType" name="lightsRoofType">
+                  <option value="">Select one</option>
+                  <option value="shingle">Shingle</option>
+                  <option value="metal">Metal</option>
+                  <option value="tile">Tile</option>
+                  <option value="other">Other / Not Sure</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="lightsRooflineLength">Approx. Roofline Length (optional)</label>
+                <input type="text" id="lightsRooflineLength" name="lightsRooflineLength" placeholder="e.g. 150 linear feet, or not sure">
+              </div>
             </div>
+            <div class="field">
+              <label for="lightsAreas">Areas To Light</label>
+              <input type="text" id="lightsAreas" name="lightsAreas" placeholder="e.g. roofline (which sides), trees, bushes, driveway outline">
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="lightsColorStyle">Color &amp; Style Preference (optional)</label>
+                <input type="text" id="lightsColorStyle" name="lightsColorStyle" placeholder="e.g. warm white, multicolor, red &amp; white">
+              </div>
+              <div class="field">
+                <label for="lightsBudget">Budget Range (optional)</label>
+                <input type="text" id="lightsBudget" name="lightsBudget" placeholder="e.g. $300-500">
+              </div>
+            </div>
+            <ul class="check-list" style="margin-top:4px;margin-bottom:16px;">
+              <li>Christmas light booking for this season closes December 15th</li>
+              <li>A deposit is required to reserve your install date</li>
+            </ul>
           </div>
 
           <div class="field">
@@ -176,16 +227,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <p style="color:var(--text-muted);font-size:13px;margin-top:6px;">Up to 4 files, 1.5MB each.</p>
           </div>
 
-          <div class="field">
-            <label for="hearAbout">How Did You Hear About Us?</label>
-            <select id="hearAbout" name="hearAbout">
-              <option value="">Select one</option>
-              <option value="google">Google Search</option>
-              <option value="facebook">Facebook</option>
-              <option value="referral">Friend / Referral</option>
-              <option value="saw-work">Saw Our Work In The Area</option>
-              <option value="other">Other</option>
-            </select>
+          <div class="form-row">
+            <div class="field">
+              <label for="hearAbout">How Did You Hear About Us?</label>
+              <select id="hearAbout" name="hearAbout">
+                <option value="">Select one</option>
+                <option value="google">Google Search</option>
+                <option value="facebook">Facebook</option>
+                <option value="instagram">Instagram</option>
+                <option value="referral">Friend / Referral</option>
+                <option value="saw-work">Saw Our Work In The Area</option>
+                <option value="returning">Returning Customer</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="referredBy">Referred By (optional)</label>
+              <input type="text" id="referredBy" name="referredBy" placeholder="Friend's name, for the $100 referral discount">
+            </div>
+          </div>
+
+          <div class="price-note" style="margin-bottom:20px;">
+            We accept cash, check, Venmo, Cash App, and PayPal. Ask about our $100 referral discount and our early-bird discount for booking next season's Christmas lights. A deposit is required to reserve light install dates.
           </div>
 
           <p id="quoteFormError" style="color:#c0392b;font-size:14px;margin:0 0 12px;display:none;"></p>

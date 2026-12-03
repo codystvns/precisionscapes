@@ -58,14 +58,22 @@ function buildEmailBody(form, fileCount) {
     body += fieldLine("Property type", form.get("propertyType"));
     body += fieldLine("Service frequency", form.get("serviceFrequency"));
     body += fieldLine("Approx. lot size", form.get("lotSize"));
+    body += fieldLine("Current condition", form.get("lawnCondition"));
+    body += fieldLine("Services wanted", form.get("lawnServices"));
   }
   if (serviceType === "lights" || serviceType === "both") {
     body += "\n-- Christmas Lights details --\n";
     body += fieldLine("Property type", form.get("lightsPropertyType"));
+    body += fieldLine("Home height", form.get("lightsStories"));
+    body += fieldLine("Roofline material", form.get("lightsRoofType"));
+    body += fieldLine("Approx. roofline length", form.get("lightsRooflineLength"));
     body += fieldLine("Areas to light", form.get("lightsAreas"));
+    body += fieldLine("Color/style preference", form.get("lightsColorStyle"));
+    body += fieldLine("Budget range", form.get("lightsBudget"));
   }
 
   body += fieldLine("\nHow they heard about us", form.get("hearAbout"));
+  body += fieldLine("Referred by", form.get("referredBy"));
   const details = (form.get("details") || "").toString().trim();
   if (details) {
     body += `\nDetails:\n${details}\n`;
