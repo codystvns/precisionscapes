@@ -187,6 +187,15 @@ html[data-theme="lawn"] .site-header { background: rgba(247,246,241,0.88); }
 }
 .brand span { color: var(--accent-2); }
 
+.brand-logo {
+  height: 42px;
+  width: 42px;
+  object-fit: contain;
+}
+.brand-logo--light-bg { display: none; }
+html[data-theme="lawn"] .brand-logo--dark-bg { display: none; }
+html[data-theme="lawn"] .brand-logo--light-bg { display: inline; }
+
 .nav-links {
   display: none;
   gap: 28px;
