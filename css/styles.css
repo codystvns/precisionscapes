@@ -188,7 +188,7 @@ html[data-theme="lawn"] .site-header { background: rgba(247,246,241,0.88); }
 .brand span { color: var(--accent-2); }
 
 .nav-links {
-  display: flex;
+  display: none;
   gap: 28px;
   align-items: center;
   list-style: none;
@@ -235,11 +235,9 @@ html[data-theme="lawn"] .site-header { background: rgba(247,246,241,0.88); }
 }
 .nav-call:hover { border-color: var(--accent); color: var(--accent); }
 
-.hamburger { display: none; background: none; border: none; color: var(--text); font-size: 26px; cursor: pointer; }
+.hamburger { display: block; background: none; border: none; color: var(--text); font-size: 26px; cursor: pointer; }
 
 @media (max-width: 860px) {
-  .nav-links { display: none; }
-  .hamburger { display: block; }
   .nav-call span { display: none; }
   .nav { flex-wrap: wrap; row-gap: 10px; }
   .nav-actions { width: 100%; justify-content: space-between; }
