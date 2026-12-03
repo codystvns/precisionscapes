@@ -375,6 +375,30 @@ html[data-theme="lawn"] .site-header { background: rgba(247,246,241,0.88); }
 @media (max-width: 900px) { .photo-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .photo-grid { grid-template-columns: 1fr; } }
 
+.featured-photo {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  margin-bottom: 18px;
+}
+.featured-photo img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  display: block;
+}
+.featured-photo__caption {
+  margin: 0;
+  padding: 14px 20px;
+  font-family: var(--font-head);
+  font-size: 15px;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border);
+}
+
 .photo-item {
   position: relative;
   border-radius: var(--radius);

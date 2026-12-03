@@ -41,6 +41,19 @@ function fieldLine(label, value) {
   return v ? `${label}: ${v}\n` : "";
 }
 
+// Cloudflare's Email Service expects attachment content as a base64 string,
+// not a raw ArrayBuffer. Passing a raw ArrayBuffer doesn't throw here, but the
+// message silently never gets queued/delivered — it just vanishes.
+function arrayBufferToBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let binary = "";
+  const chunkSize = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+  }
+  return btoa(binary);
+}
+
 function buildEmailBody(form, fileCount) {
   const fullName = form.get("fullName") || "(not provided)";
   const serviceType = form.get("serviceType") || "(not specified)";
@@ -134,7 +147,7 @@ export default {
       const safeName = (f.name || "attachment").replace(/[^A-Za-z0-9._-]/g, "_");
       attachments.push({
         filename: safeName,
-        content: await f.arrayBuffer(),
+        content: arrayBufferToBase64(await f.arrayBuffer()),
         type: f.type || "application/octet-stream",
         disposition: "attachment",
       });
