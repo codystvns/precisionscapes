@@ -42,6 +42,28 @@ function stripControlChars(value) {
   return (value || "").toString().replace(/[\r\n\x00-\x08\x0b\x0c\x0e-\x1f]/g, " ").trim();
 }
 
+// Verifies a Cloudflare Turnstile token with Cloudflare's siteverify API.
+// Returns true only if Cloudflare confirms the token is valid and was
+// issued for this request's remote IP.
+async function verifyTurnstile(token, remoteip, secret) {
+  if (!secret || !token) return false;
+  const body = new URLSearchParams();
+  body.append("secret", secret);
+  body.append("response", token);
+  if (remoteip) body.append("remoteip", remoteip);
+
+  try {
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      body,
+    });
+    const data = await res.json();
+    return data && data.success === true;
+  } catch (e) {
+    return false;
+  }
+}
+
 function fieldLine(label, value) {
   const v = stripControlChars(value);
   return v ? `${label}: ${v}\n` : "";
@@ -111,6 +133,16 @@ export default {
     // Honeypot — real visitors never fill this hidden field in.
     if ((form.get("website") || "").toString().trim() !== "") {
       return json({ ok: true });
+    }
+
+    // Turnstile — rejects submissions that didn't come through a real
+    // browser session on the real site (e.g. a script POSTing directly
+    // to this Worker's URL).
+    const turnstileToken = (form.get("cf-turnstile-response") || "").toString();
+    const remoteIp = request.headers.get("CF-Connecting-IP") || "";
+    const turnstileOk = await verifyTurnstile(turnstileToken, remoteIp, env.TURNSTILE_SECRET_KEY);
+    if (!turnstileOk) {
+      return json({ ok: false, error: "Please complete the verification check and try again." }, 400);
     }
 
     const fullName = (form.get("fullName") || "").toString().trim();

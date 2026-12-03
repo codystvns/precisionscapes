@@ -167,6 +167,17 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
 
+      // Turnstile check — window.turnstile is only undefined if the script
+      // failed to load (e.g. an ad/privacy blocker); don't block real
+      // visitors in that case, just let the server-side check catch it.
+      if (window.turnstile && !window.turnstile.getResponse()) {
+        if (quoteFormError) {
+          quoteFormError.textContent = 'Please complete the "I\'m not a robot" check above.';
+          quoteFormError.style.display = 'block';
+        }
+        return;
+      }
+
       if (quoteFormError) {
         quoteFormError.style.display = 'none';
         quoteFormError.textContent = '';
@@ -203,6 +214,9 @@ document.addEventListener('DOMContentLoaded', function () {
               quoteSubmitBtn.disabled = false;
               quoteSubmitBtn.textContent = 'Request My Quote';
             }
+            if (window.turnstile) {
+              window.turnstile.reset();
+            }
           }
         })
         .catch(function () {
@@ -213,6 +227,9 @@ document.addEventListener('DOMContentLoaded', function () {
           if (quoteSubmitBtn) {
             quoteSubmitBtn.disabled = false;
             quoteSubmitBtn.textContent = 'Request My Quote';
+          }
+          if (window.turnstile) {
+            window.turnstile.reset();
           }
         });
     });
