@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="lights">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request a Quote | Precision Scapes LLC — Searcy, AR</title>
+<meta name="description" content="Request a free, no-pressure quote for lawn care or Christmas light installation from Precision Scapes LLC in Searcy, Arkansas.">
+<link rel="icon" href="images/precision-scapes-logo.png">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="brand">
+      <img src="images/precision-scapes-logo.png" alt="Precision Scapes LLC" style="height:42px;width:42px;object-fit:contain;">
+      PRECISION <span>SCAPES</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="lawn-care.html">Lawn Care</a></li>
+      <li><a href="christmas-lights.html">Christmas Lights</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="quote.html" class="active">Get a Quote</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="season-toggle" id="seasonToggle" type="button">❄️ Lights Mode</button>
+      <a href="tel:19564087975" class="nav-call"><span>Call </span>(956) 408-7975</a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero" style="padding:70px 0 50px;">
+    <div class="container">
+      <div class="eyebrow">Free, No-Pressure Quote</div>
+      <h1 class="display" style="font-size:clamp(34px,5vw,54px);">Tell Us About Your Project</h1>
+      <p class="lede">Fill out the form below and we'll get back to you with a custom quote — no flat online pricing, because every property is different. Prefer to talk? Call (956) 408-7975.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container" style="max-width:760px;">
+
+      <div class="form-card">
+
+        <form id="quoteForm">
+
+          <div class="field">
+            <label>What are you interested in?</label>
+            <div class="radio-group" id="serviceTypeGroup">
+              <label class="radio-pill" data-value="lawn">
+                <input type="radio" name="serviceType" value="lawn"> Lawn Care
+              </label>
+              <label class="radio-pill" data-value="lights">
+                <input type="radio" name="serviceType" value="lights"> Christmas Lights
+              </label>
+              <label class="radio-pill" data-value="both">
+                <input type="radio" name="serviceType" value="both"> Both
+              </label>
+              <label class="radio-pill" data-value="other">
+                <input type="radio" name="serviceType" value="other"> Something Else
+              </label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" name="fullName" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email">
+            </div>
+            <div class="field">
+              <label for="address">Property Address</label>
+              <input type="text" id="address" name="address" required>
+            </div>
+          </div>
+
+          <!-- Lawn Care conditional fields -->
+          <div class="conditional-block" id="lawnFields">
+            <div class="form-row">
+              <div class="field">
+                <label for="propertyType">Property Type</label>
+                <select id="propertyType" name="propertyType">
+                  <option value="residential">Residential</option>
+                  <option value="commercial">Commercial</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="serviceFrequency">Service Frequency</label>
+                <select id="serviceFrequency" name="serviceFrequency">
+                  <option value="recurring">Recurring (weekly/bi-weekly)</option>
+                  <option value="one-time">One-Time Service</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="lotSize">Approximate Lot Size (optional)</label>
+              <input type="text" id="lotSize" name="lotSize" placeholder="e.g. quarter acre, half acre">
+            </div>
+          </div>
+
+          <!-- Christmas Lights conditional fields -->
+          <div class="conditional-block" id="lightsFields">
+            <div class="form-row">
+              <div class="field">
+                <label for="lightsPropertyType">Property Type</label>
+                <select id="lightsPropertyType" name="lightsPropertyType">
+                  <option value="residential">Residential</option>
+                  <option value="commercial">Commercial</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="lightsAreas">Areas To Light</label>
+                <input type="text" id="lightsAreas" name="lightsAreas" placeholder="e.g. roofline, trees, bushes">
+              </div>
+            </div>
+            <div class="price-note">
+              Christmas light booking for this season closes December 15th.
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="details">Tell Us More</label>
+            <textarea id="details" name="details" placeholder="Anything else that would help us put together your quote"></textarea>
+          </div>
+
+          <div class="field">
+            <label>Photos or Video (optional)</label>
+            <div class="upload-zone" id="uploadZone">
+              <span>Click to add photos or drag them here</span>
+              <input type="file" id="fileInput" accept="image/*,video/*" multiple>
+            </div>
+            <div class="upload-preview" id="uploadPreview"></div>
+          </div>
+
+          <div class="field">
+            <label for="hearAbout">How Did You Hear About Us?</label>
+            <select id="hearAbout" name="hearAbout">
+              <option value="">Select one</option>
+              <option value="google">Google Search</option>
+              <option value="facebook">Facebook</option>
+              <option value="referral">Friend / Referral</option>
+              <option value="saw-work">Saw Our Work In The Area</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--block">Request My Quote</button>
+
+        </form>
+
+        <div class="confirm-box" id="confirmBox">
+          <div class="big-check">✓</div>
+          <h3>Thanks — Request Received!</h3>
+          <p style="color:var(--text-muted);">We'll review your details and get back to you shortly with a custom quote. If it's urgent, give us a call at <a href="tel:19564087975" style="color:var(--accent-2);">(956) 408-7975</a>.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Precision Scapes LLC</h4>
+        <p style="color:var(--text-muted);max-width:320px;">Lawn care and Christmas light installation serving Searcy, Arkansas and the surrounding area. Licensed &amp; insured.</p>
+        <div class="badge-row">
+          <span class="badge">Licensed</span>
+          <span class="badge">Insured</span>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="lawn-care.html">Lawn Care</a></li>
+          <li><a href="christmas-lights.html">Christmas Lights</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="quote.html">Get a Quote</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:19564087975">(956) 408-7975</a></li>
+          <li>Searcy, AR</li>
+          <li>Mon–Sat</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/precisionnscapes" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/precisionscapes_llc/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Precision Scapes LLC. All rights reserved.</span>
+      <span>Searcy, Arkansas</span>
+    </div>
+  </div>
+</footer>
+
+<a href="tel:19564087975" class="sticky-call">📞 Call Now — (956) 408-7975</a>
+
+<script src="js/main.js"></script>
+</body>
+</html>
