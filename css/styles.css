@@ -385,10 +385,12 @@ html[data-theme="lawn"] .site-header { background: rgba(247,246,241,0.88); }
 }
 .featured-photo img {
   width: 100%;
-  max-height: 520px;
-  object-fit: cover;
+  max-height: 560px;
+  object-fit: contain;
   display: block;
+  margin: 0 auto;
 }
+@media (max-width: 560px) { .featured-photo img { max-height: 420px; } }
 .featured-photo__caption {
   margin: 0;
   padding: 14px 20px;
