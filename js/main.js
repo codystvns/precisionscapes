@@ -1,8 +1,7 @@
 // Precision Scapes LLC — site behavior
-// DEMO NOTE: this is a demo build. The quote form below is intentionally
-// stubbed — it never sends a real text, email, or network request. It only
-// shows a success confirmation so the site can be reviewed end-to-end
-// before Jacob has his own domain/hosting and real notifications wired up.
+// The quote form below submits to a Cloudflare Worker
+// (precisionscapes-quote-form) which emails the request straight to
+// Jacob's inbox — no third party ever sees the data.
 
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -149,13 +148,16 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  /* ---------- Quote form: demo-mode stubbed submit ----------
-     IMPORTANT: this intentionally does NOT send any network request,
-     email, or text message. It only validates basic required fields
-     and swaps the form out for a confirmation message, so the demo
-     site can be reviewed safely without contacting Jacob for real. */
+  /* ---------- Quote form: real submission to the Cloudflare Worker ----------
+     Posts the form as multipart/form-data (so photo/video attachments ride
+     along) to the precisionscapes-quote-form Worker, which emails it
+     straight to Jacob's inbox. No third party ever touches the data. */
+  var QUOTE_ENDPOINT = 'https://precisionscapes-quote-form.codystvns.workers.dev';
+
   var quoteForm = document.getElementById('quoteForm');
   var confirmBox = document.getElementById('confirmBox');
+  var quoteSubmitBtn = document.getElementById('quoteSubmitBtn');
+  var quoteFormError = document.getElementById('quoteFormError');
 
   if (quoteForm && confirmBox) {
     quoteForm.addEventListener('submit', function (e) {
@@ -164,8 +166,55 @@ document.addEventListener('DOMContentLoaded', function () {
         quoteForm.reportValidity();
         return;
       }
-      quoteForm.style.display = 'none';
-      confirmBox.classList.add('visible');
+
+      if (quoteFormError) {
+        quoteFormError.style.display = 'none';
+        quoteFormError.textContent = '';
+      }
+      if (quoteSubmitBtn) {
+        quoteSubmitBtn.disabled = true;
+        quoteSubmitBtn.textContent = 'Sending…';
+      }
+
+      var formData = new FormData(quoteForm);
+
+      fetch(QUOTE_ENDPOINT, {
+        method: 'POST',
+        body: formData,
+      })
+        .then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            return { ok: res.ok && data.ok, status: res.status, data: data };
+          });
+        })
+        .then(function (result) {
+          if (result.ok) {
+            quoteForm.style.display = 'none';
+            confirmBox.classList.add('visible');
+          } else {
+            var message = (result.data && result.data.error)
+              ? result.data.error
+              : 'Something went wrong sending your request. Please try again, or call us at (956) 408-7975.';
+            if (quoteFormError) {
+              quoteFormError.textContent = message;
+              quoteFormError.style.display = 'block';
+            }
+            if (quoteSubmitBtn) {
+              quoteSubmitBtn.disabled = false;
+              quoteSubmitBtn.textContent = 'Request My Quote';
+            }
+          }
+        })
+        .catch(function () {
+          if (quoteFormError) {
+            quoteFormError.textContent = 'We couldn\'t reach our server. Check your connection and try again, or call us at (956) 408-7975.';
+            quoteFormError.style.display = 'block';
+          }
+          if (quoteSubmitBtn) {
+            quoteSubmitBtn.disabled = false;
+            quoteSubmitBtn.textContent = 'Request My Quote';
+          }
+        });
     });
   }
 

@@ -70,6 +70,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <form id="quoteForm">
 
+          <!-- Honeypot: hidden from real visitors, bots tend to fill every field -->
+          <div style="position:absolute;left:-9999px;top:-9999px;" aria-hidden="true">
+            <label for="website">Leave this field blank</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
           <div class="field">
             <label>What are you interested in?</label>
             <div class="radio-group" id="serviceTypeGroup">
@@ -163,9 +169,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <label>Photos or Video (optional)</label>
             <div class="upload-zone" id="uploadZone">
               <span>Click to add photos or drag them here</span>
-              <input type="file" id="fileInput" accept="image/*,video/*" multiple>
+              <input type="file" id="fileInput" name="photos" accept="image/*,video/*" multiple>
             </div>
             <div class="upload-preview" id="uploadPreview"></div>
+            <p style="color:var(--text-muted);font-size:13px;margin-top:6px;">Up to 4 files, 1.5MB each.</p>
           </div>
 
           <div class="field">
@@ -180,7 +187,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </select>
           </div>
 
-          <button type="submit" class="btn btn--primary btn--block">Request My Quote</button>
+          <p id="quoteFormError" style="color:#c0392b;font-size:14px;margin:0 0 12px;display:none;"></p>
+
+          <button type="submit" class="btn btn--primary btn--block" id="quoteSubmitBtn">Request My Quote</button>
 
         </form>
 
