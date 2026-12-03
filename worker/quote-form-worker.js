@@ -36,14 +36,20 @@ function json(data, status) {
   });
 }
 
+// Strips CR/LF (and other control chars) so a submitted value can never
+// inject extra header lines into the outgoing email (e.g. a fake Bcc:).
+function stripControlChars(value) {
+  return (value || "").toString().replace(/[\r\n\x00-\x08\x0b\x0c\x0e-\x1f]/g, " ").trim();
+}
+
 function fieldLine(label, value) {
-  const v = (value || "").toString().trim();
+  const v = stripControlChars(value);
   return v ? `${label}: ${v}\n` : "";
 }
 
 function buildEmailBody(form, fileCount) {
-  const fullName = form.get("fullName") || "(not provided)";
-  const serviceType = form.get("serviceType") || "(not specified)";
+  const fullName = stripControlChars(form.get("fullName")) || "(not provided)";
+  const serviceType = stripControlChars(form.get("serviceType")) || "(not specified)";
 
   let body = "New quote request from precisionscapes.biz\n";
   body += "==========================================\n\n";
