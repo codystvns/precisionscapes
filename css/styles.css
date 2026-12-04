@@ -460,6 +460,11 @@ html[data-theme="lawn"] .brand-logo--light-bg { display: inline; }
   width: 100%; height: 100%; object-fit: cover;
   transition: transform .4s ease;
 }
+/* Multi-panel before/after collages: show the whole image instead of cropping into it */
+.photo-item--full img {
+  object-fit: contain;
+  background: var(--bg-elevated-2);
+}
 .photo-item:hover img { transform: scale(1.06); }
 .photo-caption {
   position: absolute; left: 0; right: 0; bottom: 0;
