@@ -235,4 +235,46 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  /* ---------- Lightbox (click any job photo to view full size) ---------- */
+  var lightboxImages = document.querySelectorAll(
+    '.photo-item img, .before-after img, .hero-photo img'
+  );
+  if (lightboxImages.length) {
+    var overlay = document.createElement('div');
+    overlay.className = 'lightbox-overlay';
+    overlay.innerHTML =
+      '<button type="button" class="lightbox-close" aria-label="Close">&times;</button>' +
+      '<img src="" alt="">';
+    document.body.appendChild(overlay);
+    var overlayImg = overlay.querySelector('img');
+    var overlayClose = overlay.querySelector('.lightbox-close');
+
+    function openLightbox(src, alt) {
+      overlayImg.src = src;
+      overlayImg.alt = alt || '';
+      overlay.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      overlay.classList.remove('is-open');
+      document.body.style.overflow = '';
+      overlayImg.src = '';
+    }
+
+    lightboxImages.forEach(function (img) {
+      img.style.cursor = 'zoom-in';
+      img.addEventListener('click', function () {
+        openLightbox(img.currentSrc || img.src, img.alt);
+      });
+    });
+
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) closeLightbox();
+    });
+    overlayClose.addEventListener('click', closeLightbox);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  }
+
 });
