@@ -342,6 +342,10 @@ html[data-theme="lawn"] .brand-logo--light-bg { display: inline; }
 .card h3 { font-size: 20px; margin-bottom: 10px; }
 .card p { color: var(--text-muted); margin: 0; }
 
+.testimonial .stars { color: var(--accent-2); font-size: 18px; letter-spacing: 2px; margin-bottom: 14px; }
+.testimonial p { color: var(--text); margin-bottom: 16px; }
+.testimonial .testimonial-name { color: var(--text-muted); font-weight: 600; margin-bottom: 0; }
+
 .section-head {
   display: flex;
   justify-content: space-between;
@@ -472,10 +476,13 @@ html[data-theme="lawn"] .brand-logo--light-bg { display: inline; }
    4:3 photo grid. Mirrors .photo-grid's layout conventions. */
 .video-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 18px;
   margin-top: 24px;
 }
+@media (max-width: 1024px) { .video-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .video-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .video-grid { grid-template-columns: 1fr; } }
 .video-card {
   position: relative;
   aspect-ratio: 9 / 16;
