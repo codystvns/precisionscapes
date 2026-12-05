@@ -478,7 +478,10 @@ html[data-theme="lawn"] .brand-logo--light-bg { display: inline; }
   margin-top: 24px;
   scroll-snap-type: x proximity;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* old Edge/IE */
 }
+.video-reel::-webkit-scrollbar { display: none; } /* Chrome/Safari */
 .video-card {
   position: relative;
   flex: 0 0 auto;
