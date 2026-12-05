@@ -467,26 +467,35 @@ html[data-theme="lawn"] .brand-logo--light-bg { display: inline; }
 }
 .photo-item:hover img { transform: scale(1.06); }
 
-/* Video tiles in the gallery grid */
-.photo-item video {
-  width: 100%; height: 100%; object-fit: cover;
-  transition: transform .4s ease;
-  cursor: pointer;
+/* Job video reel: phone-shot clips are vertical, so give them their own
+   horizontally-scrolling row at their native aspect ratio instead of
+   cropping them into the 4:3 photo grid. */
+.video-reel {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 4px 4px 14px;
+  margin-top: 24px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+.video-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(66vw, 240px);
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #000;
+  scroll-snap-align: start;
+}
+.video-card video {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  background: #000;
   display: block;
 }
-.photo-item:hover video { transform: scale(1.06); }
-.photo-item--video .video-play-badge {
-  position: absolute; inset: 0;
-  display: flex; align-items: center; justify-content: center;
-  pointer-events: none;
-}
-.photo-item--video .video-play-badge svg {
-  width: 56px; height: 56px;
-  filter: drop-shadow(0 2px 10px rgba(0,0,0,0.5));
-  transition: opacity .2s ease, transform .2s ease;
-}
-.photo-item--video.is-playing .video-play-badge { opacity: 0; }
-.photo-item--video:hover .video-play-badge svg { transform: scale(1.08); }
 
 .photo-caption {
   position: absolute; left: 0; right: 0; bottom: 0;
