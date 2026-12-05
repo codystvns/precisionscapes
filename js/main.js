@@ -277,4 +277,13 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  /* ---------- Gallery video tiles: hide the play badge once playing ---------- */
+  document.querySelectorAll('.photo-item--video').forEach(function (tile) {
+    var video = tile.querySelector('video');
+    if (!video) return;
+    video.addEventListener('play', function () { tile.classList.add('is-playing'); });
+    video.addEventListener('pause', function () { tile.classList.remove('is-playing'); });
+    video.addEventListener('ended', function () { tile.classList.remove('is-playing'); });
+  });
+
 });
