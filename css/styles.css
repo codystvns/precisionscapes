@@ -467,31 +467,22 @@ html[data-theme="lawn"] .brand-logo--light-bg { display: inline; }
 }
 .photo-item:hover img { transform: scale(1.06); }
 
-/* Job video reel: phone-shot clips are vertical, so give them their own
-   horizontally-scrolling row at their native aspect ratio instead of
-   cropping them into the 4:3 photo grid. */
-.video-reel {
-  display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  padding: 4px 4px 14px;
+/* Job video grid: phone-shot clips are vertical, so give them their own
+   grid at their native aspect ratio instead of cropping them into the
+   4:3 photo grid. Mirrors .photo-grid's layout conventions. */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 18px;
   margin-top: 24px;
-  scroll-snap-type: x proximity;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* old Edge/IE */
 }
-.video-reel::-webkit-scrollbar { display: none; } /* Chrome/Safari */
 .video-card {
   position: relative;
-  flex: 0 0 auto;
-  width: min(66vw, 240px);
   aspect-ratio: 9 / 16;
   border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--border);
   background: #000;
-  scroll-snap-align: start;
 }
 .video-card video {
   width: 100%; height: 100%;
