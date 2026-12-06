@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Test the Precision Scapes estimate request">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Request an estimate | Precision Scapes</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="quote.js" type="module"></script>
+</head>
+<body class="quote-page">
+  <header class="quote-header">
+    <div class="quote-header-inner">
+      <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><div>Precision Scapes<small>Searcy, Arkansas</small></div></div>
+      <a class="btn secondary" href="./#leads">Back to CRM</a>
+    </div>
+  </header>
+  <main class="quote-main">
+    <div class="quote-intro">
+      <p class="date">Customer preview</p>
+      <h1>Request an estimate</h1>
+      <p>Tell Jacob Plattner what you need done. Final pricing is confirmed after he reviews the property.</p>
+    </div>
+    <div class="quote-layout">
+      <form id="quote-form" class="card quote-form">
+        <fieldset class="quote-section">
+          <legend>Services</legend>
+          <p class="muted">Select all that apply.</p>
+          <div id="service-options" class="service-options"></div>
+        </fieldset>
+        <fieldset class="quote-section">
+          <legend>Contact and property</legend>
+          <div class="form-grid">
+            <label>Full name<input name="name" autocomplete="name" required maxlength="100"></label>
+            <label>Phone<input name="phone" type="tel" autocomplete="tel" required maxlength="40"></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+            <label>Property address<input name="address" autocomplete="street-address" placeholder="Street, city and ZIP" required maxlength="180"></label>
+            <label>Property type<select name="propertyType"><option value="">Select if known</option><option>Residential</option><option>Commercial</option><option>HOA / shared property</option><option>Event venue</option></select></label>
+          </div>
+        </fieldset>
+        <fieldset class="quote-section" id="lawn-fields" hidden disabled>
+          <legend>Lawn care details</legend>
+          <div class="form-grid">
+            <label>How often?<select name="frequency"><option value="">Select if known</option><option>One-time</option><option>Weekly</option><option>Biweekly</option><option>As needed</option><option>Seasonal plan</option></select></label>
+            <label>Approximate lot size<input name="lotSize" placeholder="Example: half an acre" maxlength="75"></label>
+            <label>Current condition<select name="condition"><option value="">Select if known</option><option>Maintained</option><option>Overgrown</option><option>Needs cleanup</option></select></label>
+            <label>Work needed<input name="lawnServices" placeholder="Mowing, trimming, edging or cleanup" maxlength="180"></label>
+          </div>
+        </fieldset>
+        <fieldset class="quote-section" id="lights-fields" hidden disabled>
+          <legend>Christmas light details</legend>
+          <div class="form-grid">
+            <label>Number of stories<select name="stories"><option value="">Select if known</option><option>One story</option><option>Two stories</option><option>Three or more</option></select></label>
+            <label>Roof material<select name="roofType"><option value="">Select if known</option><option>Shingle</option><option>Metal</option><option>Tile</option><option>Other</option></select></label>
+            <label>Approximate roofline<input name="roofline" placeholder="Example: 100 feet" maxlength="75"></label>
+            <label>Preferred install window<input name="installWindow" placeholder="Example: the week before Thanksgiving" maxlength="120"></label>
+            <label>Color and style<input name="style" placeholder="Example: warm white" maxlength="100"></label>
+            <label>Budget range<input name="budget" maxlength="75"></label>
+            <label class="wide">Areas to decorate<input name="areas" placeholder="Roofline, ridgelines, trees, driveway or other areas" maxlength="200"></label>
+            <label class="check wide"><input type="checkbox" name="renewal" value="Yes"> I’m interested in reserving a spot for next year.</label>
+          </div>
+        </fieldset>
+        <fieldset class="quote-section">
+          <legend>Project details</legend>
+          <div class="form-grid">
+            <label class="wide"><span id="notes-label">Tell us about the job</span><textarea name="notes" maxlength="1500" placeholder="What would you like Jacob to know before he quotes the job?"></textarea></label>
+            <label class="wide">Project photos <span class="muted">(optional, up to 4)</span><input name="photos" type="file" accept="image/*" multiple aria-describedby="photo-help"><small id="photo-help">The preview saves the filenames only.</small></label>
+            <label>How did you hear about us?<select name="heardFrom"><option value="">Select if known</option><option>Google</option><option>Facebook</option><option>Instagram</option><option>Referral</option><option>Other</option></select></label>
+            <label id="referral-field" hidden>Who referred you?<input name="referral" maxlength="100" disabled></label>
+          </div>
+        </fieldset>
+        <div class="quote-submit">
+          <p id="quote-error" class="error" role="alert"></p>
+          <button class="btn">Submit test request</button>
+        </div>
+      </form>
+      <aside class="card quote-guide">
+        <h2>Try a sample request</h2>
+        <p class="muted">Fill the form with a fictional customer, then submit it and open the new lead.</p>
+        <div class="stack">
+          <button type="button" class="btn secondary" data-sample="lawn">Recurring lawn care</button>
+          <button type="button" class="btn secondary" data-sample="lights">Christmas lights</button>
+          <button type="button" class="btn secondary" data-sample="project">Sod and gutter cleaning</button>
+        </div>
+        <p class="muted quote-privacy">Use sample details only. This preview saves the request in this browser.</p>
+      </aside>
+      <section id="quote-success" class="card quote-success" aria-labelledby="success-title" hidden>
+        <h2 id="success-title" tabindex="-1">Test request received</h2>
+        <p id="quote-summary"></p>
+        <div class="actions"><a id="open-lead" class="btn" href="./#leads">Open new lead in CRM</a><button class="btn secondary" id="another-request" type="button">Test another request</button></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

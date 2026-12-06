@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /crm-preview/
 
 Sitemap: https://precisionscapes.biz/sitemap.xml
