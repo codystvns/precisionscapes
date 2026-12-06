@@ -13,7 +13,7 @@
 <body class="quote-page">
   <header class="quote-header">
     <div class="quote-header-inner">
-      <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><div>Precision Scapes<small>Searcy, Arkansas</small></div></div>
+      <div class="brand"><span class="mark" aria-hidden="true"><img src="images/bull-icon-white.png" alt=""></span><div>Precision Scapes<small>Searcy, Arkansas</small></div></div>
       <a class="btn secondary" href="./#leads">Back to CRM</a>
     </div>
   </header>
@@ -46,11 +46,15 @@
             <label>How often?<select name="frequency"><option value="">Select if known</option><option>One-time</option><option>Weekly</option><option>Biweekly</option><option>As needed</option><option>Seasonal plan</option></select></label>
             <label>Approximate lot size<input name="lotSize" placeholder="Example: half an acre" maxlength="75"></label>
             <label>Current condition<select name="condition"><option value="">Select if known</option><option>Maintained</option><option>Overgrown</option><option>Needs cleanup</option></select></label>
-            <label>Work needed<input name="lawnServices" placeholder="Mowing, trimming, edging or cleanup" maxlength="180"></label>
+            <label>Fenced yard or gates?<input name="fenced" placeholder="Example: back gate, 4 ft wide" maxlength="120"></label>
+            <label>Slope or hills?<select name="slope"><option value="">Select if known</option><option>Mostly flat</option><option>Some slope</option><option>Steep in places</option></select></label>
+            <label>Pets in the yard?<input name="pets" placeholder="Example: one dog" maxlength="100"></label>
+            <label class="wide">Work needed<input name="lawnServices" placeholder="Mowing, trimming, edging or cleanup" maxlength="180"></label>
           </div>
         </fieldset>
         <fieldset class="quote-section" id="lights-fields" hidden disabled>
           <legend>Christmas light details</legend>
+          <p class="muted">A deposit reserves your install date. Repairs during the season are always free.</p>
           <div class="form-grid">
             <label>Number of stories<select name="stories"><option value="">Select if known</option><option>One story</option><option>Two stories</option><option>Three or more</option></select></label>
             <label>Roof material<select name="roofType"><option value="">Select if known</option><option>Shingle</option><option>Metal</option><option>Tile</option><option>Other</option></select></label>
@@ -59,6 +63,9 @@
             <label>Color and style<input name="style" placeholder="Example: warm white" maxlength="100"></label>
             <label>Budget range<input name="budget" maxlength="75"></label>
             <label class="wide">Areas to decorate<input name="areas" placeholder="Roofline, ridgelines, trees, driveway or other areas" maxlength="200"></label>
+            <label class="wide">Trees and bushes to include<input name="treesAndBushes" placeholder="Example: the two oaks by the driveway" maxlength="200"></label>
+            <label class="check wide"><input type="checkbox" name="wreathsGarland" value="Yes"> Include wreaths or garland.</label>
+            <label class="check wide"><input type="checkbox" name="outlineDriveway" value="Yes"> Outline the driveway.</label>
             <label class="check wide"><input type="checkbox" name="renewal" value="Yes"> I’m interested in reserving a spot for next year.</label>
           </div>
         </fieldset>
@@ -82,13 +89,21 @@
         <div class="stack">
           <button type="button" class="btn secondary" data-sample="lawn">Recurring lawn care</button>
           <button type="button" class="btn secondary" data-sample="lights">Christmas lights</button>
-          <button type="button" class="btn secondary" data-sample="project">Sod and gutter cleaning</button>
+          <button type="button" class="btn secondary" data-sample="sod">Sod installation</button>
+          <button type="button" class="btn secondary" data-sample="landscaping">Landscaping</button>
+          <button type="button" class="btn secondary" data-sample="gutters">Gutter cleaning</button>
+          <button type="button" class="btn secondary" data-sample="combo">Lawn + lights combo</button>
         </div>
         <p class="muted quote-privacy">Use sample details only. This preview saves the request in this browser.</p>
       </aside>
       <section id="quote-success" class="card quote-success" aria-labelledby="success-title" hidden>
         <h2 id="success-title" tabindex="-1">Test request received</h2>
         <p id="quote-summary"></p>
+        <div class="notify-sim">
+          <p class="notify-sim-label">What would actually happen on the live site</p>
+          <div class="notify-line"><span class="notify-icon" aria-hidden="true">&#128172;</span><div><strong>Text to Jacob Plattner</strong><p id="notify-jake"></p></div></div>
+          <div class="notify-line"><span class="notify-icon" aria-hidden="true">&#9993;</span><div><strong>Auto-reply to the customer</strong><p id="notify-customer"></p></div></div>
+        </div>
         <div class="actions"><a id="open-lead" class="btn" href="./#leads">Open new lead in CRM</a><button class="btn secondary" id="another-request" type="button">Test another request</button></div>
       </section>
     </div>

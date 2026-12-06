@@ -1,8 +1,12 @@
 import {STORAGE_KEY, dateOnly, shifted, readState, updateState, serviceOptions} from "./demo-store.js";
+const svgIcon = path => '<svg class="nav-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+  'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + '</svg>';
 const navigation = [
-  ["overview", "Overview", "◫"], ["leads", "Leads", "◎"],
-  ["clients", "Clients", "♙"], ["schedule", "Schedule", "▦"],
-  ["documents", "Documents", "▤"],
+  ["overview", "Overview", svgIcon('<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>')],
+  ["leads", "Leads", svgIcon('<path d="M4 13a8 8 0 0 1 16 0"/><circle cx="12" cy="8" r="4"/>')],
+  ["clients", "Clients", svgIcon('<path d="M17 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"/><circle cx="9" cy="7" r="3"/><path d="M21 19v-1a4 4 0 0 0-3-3.87"/><path d="M15 3.13a4 4 0 0 1 0 7.75"/>')],
+  ["schedule", "Schedule", svgIcon('<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>')],
+  ["documents", "Documents", svgIcon('<path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/>')],
 ];
 const services = ["Mowing", "Lights install", "Lights removal", "Sod", "Landscaping", "Gutter cleaning", "Other"];
 const leadStatuses = ["New", "Contacted", "Quoted", "Won", "Lost"];
@@ -234,8 +238,11 @@ function persist(change, message, after) {
 function openLead(id) {
   const lead = find("leads", id);
   const intakeLabels = {
-    propertyType:"Property type", lightsPropertyType:"Lights property type", frequency:"Mowing cadence", lotSize:"Lot size", condition:"Lawn condition", lawnServices:"Lawn services",
-    stories:"Stories", roofType:"Roof type", roofline:"Roofline", installWindow:"Requested install window", renewal:"Interested in next season", areas:"Areas to light", style:"Color / style", budget:"Budget",
+    propertyType:"Property type", lightsPropertyType:"Lights property type", frequency:"Mowing cadence", lotSize:"Lot size", condition:"Lawn condition",
+    fenced:"Fenced yard / gates", slope:"Slope or hills", pets:"Pets in yard", lawnServices:"Lawn services",
+    stories:"Stories", roofType:"Roof type", roofline:"Roofline", installWindow:"Requested install window", renewal:"Interested in next season",
+    areas:"Areas to light", treesAndBushes:"Trees / bushes to include", wreathsGarland:"Wreaths or garland", outlineDriveway:"Outline driveway",
+    style:"Color / style", budget:"Budget",
     heardFrom:"How they heard about us", referral:"Referral", photoCount:"Photos selected", notes:"Request details",
   };
   const fields = Object.entries(intakeLabels).map(([key, label]) => [label, lead[key], key === "notes"]);
@@ -249,7 +256,7 @@ function openLead(id) {
 function leadForm() {
   modal("Add test lead", '<div class="form-grid">' + input("Name","name","","required") + input("Phone","phone","",'type="tel"') +
     input("Email","email","",'type="email"') + input("Property address","address","","required") +
-    select("Service","service",[...serviceOptions.map(([name]) => name),"Lawn and lights"],"Lawn care") + select("Source","source",["Website","Referral","Phone","Other"],"Website") +
+    select("Service","service",[...serviceOptions.map(([name]) => name),"Lawn care, Christmas lights"],"Lawn care") + select("Source","source",["Website","Referral","Phone","Other"],"Website") +
     select("Mowing cadence","frequency",[["","Unspecified"],...frequencies],"") + input("Lot size","lotSize") + textArea("Request details","notes") + '</div>',
     {label:"Add lead",save:form => persist(draft => {
       const name = required(form,"name","a name");
