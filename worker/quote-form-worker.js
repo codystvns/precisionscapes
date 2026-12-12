@@ -22,7 +22,7 @@ const ALLOWED_ORIGINS = [
   "https://www.precisionscapes.biz",
 ];
 const TO_ADDRESS = "jplatano33@gmail.com"; // Jacob's real inbox
-const FROM_ADDRESS = "quotes@precisionscapes.biz";
+const FROM_ADDRESS = "quotes@thelightboss.com";
 
 const MAX_FILES = 4;
 const MAX_FILE_BYTES = 1.5 * 1024 * 1024; // 1.5MB per file
