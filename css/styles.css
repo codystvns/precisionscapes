@@ -172,7 +172,7 @@ h1, h2, h3, h4 {
 .brand span { color: var(--accent-2); }
 
 .brand-logo {
-  height: 56px;
+  height: 130px;
   width: auto;
   object-fit: contain;
 }
@@ -219,7 +219,7 @@ h1, h2, h3, h4 {
 }
 @media (max-width: 420px) {
   .brand { font-size: 17px; gap: 8px; }
-  .brand-logo { height: 40px; }
+  .brand-logo { height: auto; width: 100%; max-width: 320px; }
   .nav-call { padding: 8px 12px; font-size: 13px; }
 }
 
