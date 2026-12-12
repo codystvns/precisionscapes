@@ -13,7 +13,14 @@
  * is what's actually live and should be kept in sync with this file.
  */
 
-const ALLOWED_ORIGIN = "https://precisionscapes.biz";
+// Sites allowed to send quotes here. thelightboss.com is the main address;
+// precisionscapes.biz stays on the list while it redirects there.
+const ALLOWED_ORIGINS = [
+  "https://thelightboss.com",
+  "https://www.thelightboss.com",
+  "https://precisionscapes.biz",
+  "https://www.precisionscapes.biz",
+];
 const TO_ADDRESS = "jplatano33@gmail.com"; // Jacob's real inbox
 const FROM_ADDRESS = "quotes@precisionscapes.biz";
 
@@ -21,18 +28,20 @@ const MAX_FILES = 4;
 const MAX_FILE_BYTES = 1.5 * 1024 * 1024; // 1.5MB per file
 const MAX_TOTAL_BYTES = 3 * 1024 * 1024; // keep the whole message safely under the 5MB cap
 
-function corsHeaders() {
+function corsHeaders(requestOrigin) {
+  const origin = ALLOWED_ORIGINS.includes(requestOrigin) ? requestOrigin : ALLOWED_ORIGINS[0];
   return {
-    "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
+    "Access-Control-Allow-Origin": origin,
+    "Vary": "Origin",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
   };
 }
 
-function json(data, status) {
+function json(data, status, requestOrigin) {
   return new Response(JSON.stringify(data), {
     status: status || 200,
-    headers: Object.assign({ "Content-Type": "application/json" }, corsHeaders()),
+    headers: Object.assign({ "Content-Type": "application/json" }, corsHeaders(requestOrigin)),
   });
 }
 
@@ -73,7 +82,7 @@ function buildEmailBody(form, fileCount) {
   const fullName = stripControlChars(form.get("fullName")) || "(not provided)";
   const serviceType = stripControlChars(form.get("serviceType")) || "(not specified)";
 
-  let body = "New quote request from precisionscapes.biz\n";
+  let body = "New quote request from the website\n";
   body += "==========================================\n\n";
   body += fieldLine("Name", form.get("fullName"));
   body += fieldLine("Phone", form.get("phone"));
@@ -110,23 +119,24 @@ function buildEmailBody(form, fileCount) {
 
 export default {
   async fetch(request, env) {
+    const origin = request.headers.get("Origin") || "";
     if (request.method === "OPTIONS") {
-      return new Response(null, { headers: corsHeaders() });
+      return new Response(null, { headers: corsHeaders(origin) });
     }
     if (request.method !== "POST") {
-      return json({ ok: false, error: "Method not allowed" }, 405);
+      return json({ ok: false, error: "Method not allowed" }, 405, origin);
     }
 
     let form;
     try {
       form = await request.formData();
     } catch (e) {
-      return json({ ok: false, error: "Could not read form data" }, 400);
+      return json({ ok: false, error: "Could not read form data" }, 400, origin);
     }
 
     // Honeypot — real visitors never fill this hidden field in.
     if ((form.get("website") || "").toString().trim() !== "") {
-      return json({ ok: true });
+      return json({ ok: true }, 200, origin);
     }
 
     // Turnstile — rejects submissions that didn't come through a real
@@ -136,29 +146,29 @@ export default {
     const remoteIp = request.headers.get("CF-Connecting-IP") || "";
     const turnstileOk = await verifyTurnstile(turnstileToken, remoteIp, env.TURNSTILE_SECRET_KEY);
     if (!turnstileOk) {
-      return json({ ok: false, error: "Please complete the verification check and try again." }, 400);
+      return json({ ok: false, error: "Please complete the verification check and try again." }, 400, origin);
     }
 
     const fullName = (form.get("fullName") || "").toString().trim();
     const phone = (form.get("phone") || "").toString().trim();
     const address = (form.get("address") || "").toString().trim();
     if (!fullName || !phone || !address) {
-      return json({ ok: false, error: "Missing required fields" }, 400);
+      return json({ ok: false, error: "Missing required fields" }, 400, origin);
     }
 
     const rawFiles = form.getAll("photos").filter((f) => f && typeof f === "object" && "arrayBuffer" in f && f.size > 0);
     if (rawFiles.length > MAX_FILES) {
-      return json({ ok: false, error: `Please attach ${MAX_FILES} files or fewer.` }, 400);
+      return json({ ok: false, error: `Please attach ${MAX_FILES} files or fewer.` }, 400, origin);
     }
     let total = 0;
     for (const f of rawFiles) {
       if (f.size > MAX_FILE_BYTES) {
-        return json({ ok: false, error: `"${f.name}" is too large. Please keep each file under 1.5MB.` }, 400);
+        return json({ ok: false, error: `"${f.name}" is too large. Please keep each file under 1.5MB.` }, 400, origin);
       }
       total += f.size;
     }
     if (total > MAX_TOTAL_BYTES) {
-      return json({ ok: false, error: "Those files are too large all together. Please attach fewer or smaller files." }, 400);
+      return json({ ok: false, error: "Those files are too large all together. Please attach fewer or smaller files." }, 400, origin);
     }
 
     const attachments = [];
@@ -183,9 +193,9 @@ export default {
         attachments: attachments.length ? attachments : undefined,
       });
     } catch (e) {
-      return json({ ok: false, error: "Could not send the email: " + (e && e.message ? e.message : String(e)) }, 502);
+      return json({ ok: false, error: "Could not send the email: " + (e && e.message ? e.message : String(e)) }, 502, origin);
     }
 
-    return json({ ok: true });
+    return json({ ok: true }, 200, origin);
   },
 };
