@@ -58,10 +58,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section class="hero" style="padding:70px 0 50px;">
     <div class="container">
-      <div class="eyebrow">Free, No-Pressure Quote</div>
-      <h1 class="display" style="font-size:clamp(34px,5vw,54px);">Tell Us About Your Project</h1>
-      <p class="lede">Fill out the form below and you'll receive a free quote within 24 hours. Prefer to talk? Call (956) 408-7975.</p>
-      <p class="quote-trust"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>5.0 on Google (8 reviews) &middot; Licensed &amp; insured</p>
+      <div class="eyebrow">Free Estimates &bull; No Obligation</div>
+      <h1 class="display" style="font-size:clamp(34px,5vw,54px);">Let's Light Up Your Home</h1>
+      <p class="lede">Tell us a little about your project and we'll be in touch within 24 hours.</p>
+      <p class="quote-trust"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>5.0 Google rating &middot; Licensed &amp; insured</p>
     </div>
   </section>
 
@@ -79,13 +79,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
 
           <div class="field">
-            <label>What are you interested in?</label>
+            <label>What service are you interested in?</label>
             <div class="radio-group" id="serviceTypeGroup">
               <label class="radio-pill" data-value="lights">
-                <input type="radio" name="serviceType" value="lights"> Christmas Lights
+                <input type="radio" name="serviceType" value="lights"> Christmas lighting
               </label>
               <label class="radio-pill" data-value="permanent">
-                <input type="radio" name="serviceType" value="permanent"> Permanent Lights
+                <input type="radio" name="serviceType" value="permanent"> Permanent lighting
               </label>
               <label class="radio-pill" data-value="both">
                 <input type="radio" name="serviceType" value="both"> Both
@@ -97,39 +97,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
 
           <div class="field conditional-block" id="packageFields">
-            <label>Which permanent lights system?</label>
+            <label>Which permanent lighting package interests you?</label>
             <div class="radio-group" id="packageGroup">
               <label class="radio-pill" data-value="essential">
-                <input type="radio" name="permanentPackage" value="essential"> Essential, from $7/ft
+                <input type="radio" name="permanentPackage" value="essential"> Essential &mdash; Starting at $7/ft
               </label>
               <label class="radio-pill" data-value="signature">
-                <input type="radio" name="permanentPackage" value="signature"> Signature, from $25/ft
+                <input type="radio" name="permanentPackage" value="signature"> Signature &mdash; Starting at $25/ft
               </label>
               <label class="radio-pill" data-value="not-sure">
-                <input type="radio" name="permanentPackage" value="not-sure"> Not sure yet
+                <input type="radio" name="permanentPackage" value="not-sure"> Not sure &mdash; Help me decide
               </label>
             </div>
           </div>
 
           <div class="form-row">
             <div class="field">
-              <label for="fullName">Full Name</label>
-              <input type="text" id="fullName" name="fullName" required>
+              <label for="fullName">Full name</label>
+              <input type="text" id="fullName" name="fullName" placeholder="First and last name" required>
             </div>
             <div class="field">
-              <label for="phone">Phone Number</label>
-              <input type="tel" id="phone" name="phone" required>
+              <label for="phone">Phone number</label>
+              <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000" required>
             </div>
           </div>
 
           <div class="form-row">
             <div class="field">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com">
             </div>
             <div class="field">
-              <label for="address">Property Address</label>
-              <input type="text" id="address" name="address" required>
+              <label for="address">Installation address</label>
+              <input type="text" id="address" name="address" placeholder="Street address, city, ZIP" required>
             </div>
           </div>
 
@@ -191,14 +191,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
 
           <div class="field">
-            <label for="details">Tell Us More</label>
-            <textarea id="details" name="details" placeholder="Anything else that would help us put together your quote"></textarea>
+            <label for="details">Additional details (optional)</label>
+            <textarea id="details" name="details" placeholder="Tell us about your lighting project..."></textarea>
           </div>
 
           <div class="field">
-            <label>Photos of Your House (optional)</label>
+            <label>Add photos of your home</label>
             <div class="upload-zone" id="uploadZone">
-              <span>Click to add photos or drag them here</span>
+              <span>Optional</span>
               <input type="file" id="fileInput" name="photos" accept="image/*,video/*" multiple>
             </div>
             <div class="upload-preview" id="uploadPreview"></div>
@@ -240,7 +240,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <p id="quoteFormError" style="color:#c0392b;font-size:14px;margin:0 0 12px;display:none;"></p>
 
-          <button type="submit" class="btn btn--primary btn--block" id="quoteSubmitBtn">Request My Quote</button>
+          <button type="submit" class="btn btn--primary btn--block" id="quoteSubmitBtn">Get My Free Estimate</button>
+          <p style="color:var(--text-muted);font-size:14px;text-align:center;margin-top:12px;">No pressure. No obligation. Just beautiful lighting.</p>
 
         </form>
 

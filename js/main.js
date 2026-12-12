@@ -199,7 +199,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
             if (quoteSubmitBtn) {
               quoteSubmitBtn.disabled = false;
-              quoteSubmitBtn.textContent = 'Request My Quote';
+              quoteSubmitBtn.textContent = 'Get My Free Estimate';
             }
             if (window.turnstile) {
               window.turnstile.reset();
@@ -213,7 +213,7 @@ document.addEventListener('DOMContentLoaded', function () {
           }
           if (quoteSubmitBtn) {
             quoteSubmitBtn.disabled = false;
-            quoteSubmitBtn.textContent = 'Request My Quote';
+            quoteSubmitBtn.textContent = 'Get My Free Estimate';
           }
           if (window.turnstile) {
             window.turnstile.reset();
