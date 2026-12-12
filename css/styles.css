@@ -213,6 +213,12 @@ h1, h2, h3, h4 {
 
 .hamburger { display: block; background: none; border: none; color: var(--text); font-size: 26px; cursor: pointer; }
 
+/* PC: logo dead center, call and menu on the right */
+@media (min-width: 861px) {
+  .nav { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
+  .brand { grid-column: 2; }
+  .nav-actions { grid-column: 3; justify-self: end; }
+}
 @media (max-width: 860px) {
   .nav-call span { display: none; }
   .nav { flex-wrap: wrap; row-gap: 10px; }
