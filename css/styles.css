@@ -783,6 +783,24 @@ h1, h2, h3, h4 {
 .perm-fineprint { color: var(--text-muted); font-size: 14px; text-align: center; margin: 24px 0 18px; }
 .perm-finance strong { color: var(--accent-2); }
 
+/* ---------- Financing banner (home) ---------- */
+.finance-banner {
+  background: var(--bg-elevated-2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+.finance-banner-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+}
+.finance-banner p { margin: 0; color: var(--text-muted); font-size: 16px; }
+.finance-banner strong { color: var(--accent-2); }
+@media (max-width: 640px) {
+  .finance-banner-inner { flex-direction: column; text-align: center; }
+  .finance-banner .btn { width: 100%; }
+}
+
 .perm-faq details { border-bottom: 1px solid var(--border); }
 .perm-faq summary {
   cursor: pointer; list-style: none; padding: 20px 36px 20px 0; position: relative;

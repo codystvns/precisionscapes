@@ -83,6 +83,11 @@ document.addEventListener('DOMContentLoaded', function () {
   bindPills(serviceTypeGroup, 'service', ['lights', 'permanent', 'both', 'other'], updateConditionalFields);
   bindPills(packageGroup, 'package', ['essential', 'signature', 'not-sure']);
 
+  var financingBox = document.getElementById('financing');
+  if (financingBox && new URLSearchParams(window.location.search).get('financing') === 'yes') {
+    financingBox.checked = true;
+  }
+
   /* ---------- Fake file upload preview (no files ever leave the browser) ---------- */
   var uploadZone = document.getElementById('uploadZone');
   var fileInput = document.getElementById('fileInput');
