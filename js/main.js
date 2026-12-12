@@ -1,4 +1,4 @@
-// Precision Scapes LLC — site behavior
+// The Light Boss — site behavior
 // The quote form below submits to a Cloudflare Worker
 // (precisionscapes-quote-form) which emails the request straight to
 // Jacob's inbox — no third party ever sees the data.

@@ -1,5 +1,5 @@
 /**
- * Precision Scapes — quote form backend.
+ * The Light Boss — quote form backend.
  *
  * Receives the quote form submission (multipart/form-data, including any
  * optional photos/video), and emails it straight to Jacob's real inbox using
@@ -112,7 +112,7 @@ function buildEmailBody(form, fileCount) {
   body += fileCount
     ? `\n${fileCount} photo(s)/video(s) attached to this email.\n`
     : "\nNo photos attached.\n";
-  body += "\n---\nSent automatically from the Precision Scapes website quote form.\n";
+  body += "\n---\nSent automatically from The Light Boss website quote form.\n";
 
   return { body, subject: `New Quote Request — ${String(fullName).trim()} (${String(serviceType).trim()})` };
 }
