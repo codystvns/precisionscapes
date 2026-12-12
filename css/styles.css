@@ -644,6 +644,7 @@ h1, h2, h3, h4 {
   .sticky-call { display: block; }
   body { padding-bottom: 64px; }
   .nav-call { display: none; } /* phones use the Call Now bar instead */
+  .nav-actions { justify-content: flex-end; }
 }
 
 /* ---------- Misc ---------- */
