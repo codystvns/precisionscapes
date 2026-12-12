@@ -782,15 +782,6 @@ h1, h2, h3, h4 {
 .perm-fineprint { color: var(--text-muted); font-size: 14px; text-align: center; margin: 24px 0 18px; }
 .perm-finance strong { color: var(--accent-2); }
 
-.perm-occasions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-@media (max-width: 900px) { .perm-occasions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 420px) { .perm-occasions { gap: 12px; } }
-.perm-occasions figure { margin: 0; }
-.perm-occasions figcaption {
-  text-align: center; margin-top: 10px;
-  font-family: var(--font-head); font-size: 15px; letter-spacing: 0.03em; text-transform: uppercase;
-}
-
 .perm-faq details { border-bottom: 1px solid var(--border); }
 .perm-faq summary {
   cursor: pointer; list-style: none; padding: 20px 36px 20px 0; position: relative;
@@ -841,3 +832,6 @@ h1, h2, h3, h4 {
 /* Quote form rating line */
 .quote-trust { margin-top: 18px; color: var(--text-muted); font-size: 15px; }
 .quote-trust .stars { color: var(--accent-2); letter-spacing: 2px; margin-right: 8px; }
+
+.perm-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+@media (max-width: 700px) { .perm-strip { grid-template-columns: 1fr; } }
