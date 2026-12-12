@@ -45,35 +45,43 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  /* ---------- Radio pills (quote form service type) ---------- */
+  /* ---------- Radio pills (quote form service type and permanent package) ---------- */
   var serviceTypeGroup = document.getElementById('serviceTypeGroup');
+  var packageGroup = document.getElementById('packageGroup');
   var lightsFields = document.getElementById('lightsFields');
+  var packageFields = document.getElementById('packageFields');
   var lightsSeasonNote = document.getElementById('lightsSeasonNote');
 
   function updateConditionalFields(value) {
     if (!lightsFields) return;
     lightsFields.classList.toggle('visible', value === 'lights' || value === 'permanent' || value === 'both');
+    if (packageFields) packageFields.classList.toggle('visible', value === 'permanent' || value === 'both');
     // The Dec 15 booking cutoff only applies to Christmas lights.
     if (lightsSeasonNote) lightsSeasonNote.style.display = (value === 'permanent') ? 'none' : '';
   }
 
-  if (serviceTypeGroup) {
-    var pills = serviceTypeGroup.querySelectorAll('.radio-pill');
+  // Makes a group of .radio-pill labels act as one radio choice.
+  // Links like quote.html?service=permanent&package=signature pre-pick a pill.
+  function bindPills(group, param, allowed, onPick) {
+    if (!group) return;
+    var pills = group.querySelectorAll('.radio-pill');
     pills.forEach(function (pill) {
       pill.addEventListener('click', function () {
         pills.forEach(function (p) { p.classList.remove('checked'); });
         pill.classList.add('checked');
         var input = pill.querySelector('input');
         if (input) input.checked = true;
-        updateConditionalFields(pill.getAttribute('data-value'));
+        if (onPick) onPick(pill.getAttribute('data-value'));
       });
     });
-    // Links like quote.html?service=permanent pre-pick the service.
-    var preset = new URLSearchParams(window.location.search).get('service');
-    var presetPill = ['lights', 'permanent', 'both', 'other'].indexOf(preset) !== -1
-      && serviceTypeGroup.querySelector('.radio-pill[data-value="' + preset + '"]');
-    if (presetPill) presetPill.click();
+    var preset = new URLSearchParams(window.location.search).get(param);
+    if (allowed.indexOf(preset) !== -1) {
+      group.querySelector('.radio-pill[data-value="' + preset + '"]').click();
+    }
   }
+
+  bindPills(serviceTypeGroup, 'service', ['lights', 'permanent', 'both', 'other'], updateConditionalFields);
+  bindPills(packageGroup, 'package', ['essential', 'signature', 'not-sure']);
 
   /* ---------- Fake file upload preview (no files ever leave the browser) ---------- */
   var uploadZone = document.getElementById('uploadZone');

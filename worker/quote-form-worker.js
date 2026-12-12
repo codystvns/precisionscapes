@@ -84,6 +84,7 @@ function buildEmailBody(form, fileCount) {
 
   if (serviceType === "lights" || serviceType === "permanent" || serviceType === "both") {
     body += "\n-- Lights details --\n";
+    if (serviceType !== "lights") body += fieldLine("Permanent lights system", form.get("permanentPackage"));
     body += fieldLine("Property type", form.get("lightsPropertyType"));
     body += fieldLine("Home height", form.get("lightsStories"));
     body += fieldLine("Roofline material", form.get("lightsRoofType"));
