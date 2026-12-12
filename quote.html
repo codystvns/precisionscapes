@@ -11,17 +11,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Request a Quote | Precision Scapes LLC — Searcy, AR</title>
-<meta name="description" content="Request a free, no-pressure quote for lawn care or Christmas light installation from Precision Scapes LLC in Searcy, Arkansas.">
+<meta name="description" content="Request a free, no-pressure quote for Christmas or permanent light installation from Precision Scapes LLC in Searcy, Arkansas.">
 <link rel="canonical" href="https://precisionscapes.biz/quote.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Request a Quote | Precision Scapes LLC — Searcy, AR">
-<meta property="og:description" content="Request a free, no-pressure quote for lawn care or Christmas light installation from Precision Scapes LLC in Searcy, Arkansas.">
+<meta property="og:description" content="Request a free, no-pressure quote for Christmas or permanent light installation from Precision Scapes LLC in Searcy, Arkansas.">
 <meta property="og:url" content="https://precisionscapes.biz/quote.html">
 <meta property="og:image" content="https://precisionscapes.biz/images/og-share-card.png">
 <meta property="og:site_name" content="Precision Scapes LLC">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Request a Quote | Precision Scapes LLC — Searcy, AR">
-<meta name="twitter:description" content="Request a free, no-pressure quote for lawn care or Christmas light installation from Precision Scapes LLC in Searcy, Arkansas.">
+<meta name="twitter:description" content="Request a free, no-pressure quote for Christmas or permanent light installation from Precision Scapes LLC in Searcy, Arkansas.">
 <link rel="icon" href="images/bull-icon-black.png">
 <link rel="stylesheet" href="css/styles.css">
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -41,15 +41,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="lawn-care.html">Lawn Care</a></li>
-      <li><a href="landscaping-sod.html">Landscaping &amp; Sod</a></li>
       <li><a href="christmas-lights.html">Christmas Lights</a></li>
+      <li><a href="permanent-lights.html">Permanent Lights</a></li>
       <li><a href="gallery.html">Gallery</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="quote.html" class="active">Get a Quote</a></li>
     </ul>
     <div class="nav-actions">
-      <button class="season-toggle" id="seasonToggle" type="button">❄️ Lights Mode</button>
       <a href="tel:19564087975" class="nav-call"><span>Call </span>(956) 408-7975</a>
       <button class="hamburger" id="hamburgerBtn" aria-label="Menu">☰</button>
     </div>
@@ -82,11 +80,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="field">
             <label>What are you interested in?</label>
             <div class="radio-group" id="serviceTypeGroup">
-              <label class="radio-pill" data-value="lawn">
-                <input type="radio" name="serviceType" value="lawn"> Lawn Care
-              </label>
               <label class="radio-pill" data-value="lights">
                 <input type="radio" name="serviceType" value="lights"> Christmas Lights
+              </label>
+              <label class="radio-pill" data-value="permanent">
+                <input type="radio" name="serviceType" value="permanent"> Permanent Lights
               </label>
               <label class="radio-pill" data-value="both">
                 <input type="radio" name="serviceType" value="both"> Both
@@ -119,46 +117,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
           </div>
 
-          <!-- Lawn Care conditional fields -->
-          <div class="conditional-block" id="lawnFields">
-            <div class="form-row">
-              <div class="field">
-                <label for="propertyType">Property Type</label>
-                <select id="propertyType" name="propertyType">
-                  <option value="residential">Residential</option>
-                  <option value="commercial">Commercial</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="serviceFrequency">Service Frequency</label>
-                <select id="serviceFrequency" name="serviceFrequency">
-                  <option value="recurring">Recurring (weekly/bi-weekly)</option>
-                  <option value="one-time">One-Time Service</option>
-                </select>
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="field">
-                <label for="lotSize">Approximate Lot Size (optional)</label>
-                <input type="text" id="lotSize" name="lotSize" placeholder="e.g. quarter acre, half acre">
-              </div>
-              <div class="field">
-                <label for="lawnCondition">Current Condition</label>
-                <select id="lawnCondition" name="lawnCondition">
-                  <option value="">Select one</option>
-                  <option value="kept-up">Kept up / well-maintained</option>
-                  <option value="somewhat-overgrown">Somewhat overgrown</option>
-                  <option value="significantly-overgrown">Significantly overgrown or neglected</option>
-                </select>
-              </div>
-            </div>
-            <div class="field">
-              <label for="lawnServices">Which Services Do You Need? (optional)</label>
-              <input type="text" id="lawnServices" name="lawnServices" placeholder="e.g. mowing, edging, blowing/cleanup, mulching, leaf removal">
-            </div>
-          </div>
 
-          <!-- Christmas Lights conditional fields -->
+          <!-- Lights conditional fields (Christmas and permanent) -->
           <div class="conditional-block" id="lightsFields">
             <div class="form-row">
               <div class="field">
@@ -209,7 +169,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
             </div>
             <ul class="check-list" style="margin-top:4px;margin-bottom:16px;">
-              <li>Christmas light booking for this season closes December 15th</li>
+              <li id="lightsSeasonNote">Christmas light booking for this season closes December 15th</li>
               <li>A deposit is required to reserve your install date</li>
             </ul>
           </div>
@@ -279,7 +239,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="footer-grid">
       <div>
         <h4>Precision Scapes LLC</h4>
-        <p style="color:var(--text-muted);max-width:320px;">Lawn care and Christmas light installation serving Searcy, Arkansas and the surrounding area. Licensed &amp; insured.</p>
+        <p style="color:var(--text-muted);max-width:320px;">Christmas and permanent light installation serving Searcy, Arkansas and the surrounding area. Licensed &amp; insured.</p>
         <div class="badge-row">
           <span class="badge">Licensed</span>
           <span class="badge">Insured</span>
@@ -292,9 +252,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div>
         <h4>Quick Links</h4>
         <ul>
-          <li><a href="lawn-care.html">Lawn Care</a></li>
-          <li><a href="landscaping-sod.html">Landscaping &amp; Sod</a></li>
           <li><a href="christmas-lights.html">Christmas Lights</a></li>
+          <li><a href="permanent-lights.html">Permanent Lights</a></li>
           <li><a href="gallery.html">Gallery</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="quote.html">Get a Quote</a></li>

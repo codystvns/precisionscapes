@@ -5,31 +5,6 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
-  /* ---------- Season toggle (lights <-> lawn theme) ---------- */
-  var root = document.documentElement;
-  var seasonBtn = document.getElementById('seasonToggle');
-
-  function applySeason(theme) {
-    root.setAttribute('data-theme', theme);
-    if (seasonBtn) {
-      seasonBtn.textContent = theme === 'lawn' ? '🌱 Lawn Mode' : '❄️ Lights Mode';
-    }
-    try { localStorage.setItem('ps-theme', theme); } catch (e) { /* ignore */ }
-  }
-
-  var savedTheme = null;
-  try { savedTheme = localStorage.getItem('ps-theme'); } catch (e) { /* ignore */ }
-  if (savedTheme === 'lawn' || savedTheme === 'lights') {
-    applySeason(savedTheme);
-  }
-
-  if (seasonBtn) {
-    seasonBtn.addEventListener('click', function () {
-      var current = root.getAttribute('data-theme') || 'lights';
-      applySeason(current === 'lawn' ? 'lights' : 'lawn');
-    });
-  }
-
   /* ---------- Mobile hamburger (simple nav reveal) ---------- */
   var hamburger = document.getElementById('hamburgerBtn');
   var navLinks = document.querySelector('.nav-links');
@@ -72,15 +47,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ---------- Radio pills (quote form service type) ---------- */
   var serviceTypeGroup = document.getElementById('serviceTypeGroup');
-  var lawnFields = document.getElementById('lawnFields');
   var lightsFields = document.getElementById('lightsFields');
+  var lightsSeasonNote = document.getElementById('lightsSeasonNote');
 
   function updateConditionalFields(value) {
-    if (!lawnFields || !lightsFields) return;
-    var showLawn = (value === 'lawn' || value === 'both');
-    var showLights = (value === 'lights' || value === 'both');
-    lawnFields.classList.toggle('visible', showLawn);
-    lightsFields.classList.toggle('visible', showLights);
+    if (!lightsFields) return;
+    lightsFields.classList.toggle('visible', value === 'lights' || value === 'permanent' || value === 'both');
+    // The Dec 15 booking cutoff only applies to Christmas lights.
+    if (lightsSeasonNote) lightsSeasonNote.style.display = (value === 'permanent') ? 'none' : '';
   }
 
   if (serviceTypeGroup) {

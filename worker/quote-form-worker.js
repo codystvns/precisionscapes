@@ -81,16 +81,8 @@ function buildEmailBody(form, fileCount) {
   body += fieldLine("Address", form.get("address"));
   body += fieldLine("Interested in", form.get("serviceType"));
 
-  if (serviceType === "lawn" || serviceType === "both") {
-    body += "\n-- Lawn Care details --\n";
-    body += fieldLine("Property type", form.get("propertyType"));
-    body += fieldLine("Service frequency", form.get("serviceFrequency"));
-    body += fieldLine("Approx. lot size", form.get("lotSize"));
-    body += fieldLine("Current condition", form.get("lawnCondition"));
-    body += fieldLine("Services wanted", form.get("lawnServices"));
-  }
-  if (serviceType === "lights" || serviceType === "both") {
-    body += "\n-- Christmas Lights details --\n";
+  if (serviceType === "lights" || serviceType === "permanent" || serviceType === "both") {
+    body += "\n-- Lights details --\n";
     body += fieldLine("Property type", form.get("lightsPropertyType"));
     body += fieldLine("Home height", form.get("lightsStories"));
     body += fieldLine("Roofline material", form.get("lightsRoofType"));

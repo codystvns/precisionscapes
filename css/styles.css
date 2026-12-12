@@ -1,6 +1,6 @@
 /* ==========================================================================
    Precision Scapes LLC — shared design system
-   Two seasons, one site: "lights" (default, Nov–Jan feel) and "lawn" (clean, green)
+   Lights theme
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700;800&display=swap');
@@ -28,21 +28,6 @@
   --transition-season: background-color .4s ease, color .4s ease, border-color .4s ease;
 }
 
-html[data-theme="lawn"] {
-  --bg: #f7f6f1;
-  --bg-elevated: #ffffff;
-  --bg-elevated-2: #eef0e6;
-  --text: #16241c;
-  --text-muted: #51604f;
-  --border: #d9dccb;
-  --accent: #2d6a4f;
-  --accent-2: #8a5a2b;
-  --accent-2-glow: rgba(138, 90, 43, 0.25);
-  --accent-glow: rgba(45, 106, 79, 0.3);
-  --surface-contrast: #16241c;
-  --shadow-lg: 0 20px 50px rgba(22,36,28,0.14);
-  --shadow-md: 0 10px 24px rgba(22,36,28,0.10);
-}
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -166,7 +151,6 @@ h1, h2, h3, h4 {
   border-bottom: 1px solid var(--border);
   transition: var(--transition-season);
 }
-html[data-theme="lawn"] .site-header { background: rgba(247,246,241,0.88); }
 
 .nav {
   display: flex;
@@ -193,8 +177,6 @@ html[data-theme="lawn"] .site-header { background: rgba(247,246,241,0.88); }
   object-fit: contain;
 }
 .brand-logo--light-bg { display: none; }
-html[data-theme="lawn"] .brand-logo--dark-bg { display: none; }
-html[data-theme="lawn"] .brand-logo--light-bg { display: inline; }
 
 .nav-links {
   display: none;
@@ -216,22 +198,6 @@ html[data-theme="lawn"] .brand-logo--light-bg { display: inline; }
 
 .nav-actions { display: flex; align-items: center; gap: 14px; }
 
-.season-toggle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--bg-elevated-2);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 6px 14px;
-  font-family: var(--font-head);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  cursor: pointer;
-}
-.season-toggle:hover { border-color: var(--accent-2); color: var(--accent-2); }
 
 .nav-call {
   font-family: var(--font-head);
