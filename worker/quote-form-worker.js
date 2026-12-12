@@ -80,6 +80,7 @@ function buildEmailBody(form, fileCount) {
   body += fieldLine("Email", form.get("email"));
   body += fieldLine("Address", form.get("address"));
   body += fieldLine("Interested in", form.get("serviceType"));
+  body += fieldLine("Interested in financing", form.get("financing") === "yes" ? "Yes" : "");
 
   if (serviceType === "lights" || serviceType === "permanent" || serviceType === "both") {
     body += "\n-- Lights details --\n";

@@ -68,6 +68,11 @@ document.addEventListener('DOMContentLoaded', function () {
         updateConditionalFields(pill.getAttribute('data-value'));
       });
     });
+    // Links like quote.html?service=permanent pre-pick the service.
+    var preset = new URLSearchParams(window.location.search).get('service');
+    var presetPill = ['lights', 'permanent', 'both', 'other'].indexOf(preset) !== -1
+      && serviceTypeGroup.querySelector('.radio-pill[data-value="' + preset + '"]');
+    if (presetPill) presetPill.click();
   }
 
   /* ---------- Fake file upload preview (no files ever leave the browser) ---------- */

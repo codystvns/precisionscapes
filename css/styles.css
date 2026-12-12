@@ -731,3 +731,90 @@ h1, h2, h3, h4 {
   cursor: pointer;
 }
 .lightbox-close:hover { background: rgba(0,0,0,0.75); }
+
+/* ---------- Permanent lights page ---------- */
+.perm-perks {
+  list-style: none; margin: 32px 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 14px 28px;
+}
+.perm-perks li {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-head); font-size: 14px; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--text-muted);
+}
+.perm-perks svg {
+  width: 24px; height: 24px; flex-shrink: 0;
+  fill: none; stroke: var(--accent-2); stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* Photo spots. The house drawing is a placeholder until real photos are in. */
+.perm-art {
+  position: relative; overflow: hidden;
+  border-radius: var(--radius); border: 1px solid var(--border);
+  aspect-ratio: 400 / 260;
+  --l1: #f3c969; --l2: #f3c969;
+}
+.perm-art svg, .perm-art img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.perm-art[data-look="christmas"] { --l1: #e0383a; --l2: #2fbf5f; }
+.perm-art[data-look="everyday"]  { --l1: #ffd99a; --l2: #ffd99a; }
+.perm-art[data-look="party"]     { --l1: #3d7bff; --l2: #c04dff; }
+.perm-art[data-look="fall"]      { --l1: #ff8a1f; --l2: #a64dff; }
+.perm-art__tag {
+  position: absolute; left: 10px; bottom: 10px;
+  background: rgba(0,0,0,0.6); color: #fff;
+  font-size: 12px; padding: 3px 9px; border-radius: 999px;
+}
+.perm-art--hero { box-shadow: var(--shadow-lg); }
+
+.perm-packages { align-items: stretch; }
+.perm-pkg { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.perm-pkg:hover { transform: none; }
+.perm-pkg .perm-art { border: 0; border-radius: 0; border-bottom: 1px solid var(--border); }
+.perm-pkg__body { padding: 28px; display: flex; flex-direction: column; flex: 1; }
+.perm-pkg__body > p { color: var(--text-muted); margin: 0 0 18px; }
+.perm-pkg__body .check-list { margin-bottom: 24px; }
+.perm-pkg__body .btn { margin-top: auto; }
+.perm-pkg__series {
+  font-family: var(--font-head); font-size: 13px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.perm-pkg h3 { font-size: 26px; margin-bottom: 4px; }
+.perm-pkg .perm-pkg__brand { font-size: 14px; margin-bottom: 14px; }
+.perm-pkg .perm-pkg__price { color: var(--text-muted); margin-bottom: 14px; }
+.perm-pkg__price strong {
+  font-family: var(--font-display); font-weight: 400; font-size: 44px;
+  color: var(--text); line-height: 1; margin-right: 6px;
+}
+.perm-pkg--featured { border: 2px solid var(--accent-2); }
+.perm-pkg--featured:hover { border-color: var(--accent-2); }
+.perm-pkg--featured .perm-pkg__series { color: var(--accent-2); }
+.perm-fineprint { color: var(--text-muted); font-size: 14px; text-align: center; margin: 24px 0 18px; }
+.perm-finance strong { color: var(--accent-2); }
+
+.perm-occasions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 900px) { .perm-occasions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .perm-occasions { gap: 12px; } }
+.perm-occasions figure { margin: 0; }
+.perm-occasions figcaption {
+  text-align: center; margin-top: 10px;
+  font-family: var(--font-head); font-size: 15px; letter-spacing: 0.03em; text-transform: uppercase;
+}
+
+.perm-faq details { border-bottom: 1px solid var(--border); }
+.perm-faq summary {
+  cursor: pointer; list-style: none; padding: 20px 36px 20px 0; position: relative;
+  font-family: var(--font-head); font-size: 18px; letter-spacing: 0.02em;
+}
+.perm-faq summary::-webkit-details-marker { display: none; }
+.perm-faq summary::after {
+  content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  color: var(--accent-2); font-size: 24px;
+}
+.perm-faq details[open] summary::after { content: "\2212"; }
+.perm-faq details p { color: var(--text-muted); margin: 0 0 20px; }
+
+/* Quote form checkbox */
+.check-field { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; color: var(--text); }
+.check-field input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent-2); flex-shrink: 0; }
