@@ -643,6 +643,7 @@ h1, h2, h3, h4 {
 @media (max-width: 760px) {
   .sticky-call { display: block; }
   body { padding-bottom: 64px; }
+  .nav-call { display: none; } /* phones use the Call Now bar instead */
 }
 
 /* ---------- Misc ---------- */
