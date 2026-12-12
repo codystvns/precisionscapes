@@ -163,7 +163,7 @@ h1, h2, h3, h4 {
 
 .brand {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
   font-family: var(--font-display);
   font-size: 22px;
@@ -172,7 +172,8 @@ h1, h2, h3, h4 {
 .brand span { color: var(--accent-2); }
 
 .brand-logo {
-  height: 130px;
+  display: block;
+  height: 150px;
   width: auto;
   object-fit: contain;
 }
@@ -219,7 +220,7 @@ h1, h2, h3, h4 {
 }
 @media (max-width: 420px) {
   .brand { font-size: 17px; gap: 8px; }
-  .brand-logo { height: auto; width: 100%; max-width: 320px; }
+  .brand-logo { height: auto; width: 100%; max-width: 300px; }
   .nav-call { padding: 8px 12px; font-size: 13px; }
 }
 
@@ -645,6 +646,11 @@ h1, h2, h3, h4 {
   body { padding-bottom: 64px; }
   .nav-call { display: none; } /* phones use the Call Now bar instead */
   .nav-actions { justify-content: flex-end; }
+  /* logo and menu button on one row, logo centered top to bottom */
+  .nav { flex-wrap: nowrap; padding: 14px 20px; }
+  .nav-actions { width: auto; flex: 0 0 auto; }
+  .brand { flex: 1 1 auto; min-width: 0; }
+  .brand-logo { height: auto; width: 100%; max-width: 300px; }
 }
 
 /* ---------- Misc ---------- */
