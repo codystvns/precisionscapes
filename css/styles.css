@@ -783,22 +783,25 @@ h1, h2, h3, h4 {
 .perm-fineprint { color: var(--text-muted); font-size: 14px; text-align: center; margin: 24px 0 18px; }
 .perm-finance strong { color: var(--accent-2); }
 
-/* ---------- Financing banner (home) ---------- */
+/* ---------- Financing banner (home, under the header) ---------- */
 .finance-banner {
-  background: var(--bg-elevated-2);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding: 16px 0;
+  background: var(--accent-2);
+  color: #0a0d12;
+  padding: 12px 0;
 }
 .finance-banner-inner {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 16px; flex-wrap: wrap;
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px 24px; flex-wrap: wrap; text-align: center;
 }
-.finance-banner p { margin: 0; color: var(--text-muted); font-size: 16px; }
-.finance-banner strong { color: var(--accent-2); }
+.finance-banner p { margin: 0; color: #0a0d12; font-size: 17px; }
+.finance-banner strong { color: #0a0d12; font-weight: 800; }
+.finance-banner-link {
+  color: #0a0d12; font-weight: 800; text-decoration: underline;
+  text-underline-offset: 3px; white-space: nowrap;
+}
+.finance-banner-link:hover { color: #000; }
 @media (max-width: 640px) {
-  .finance-banner-inner { flex-direction: column; text-align: center; }
-  .finance-banner .btn { width: 100%; }
+  .finance-banner p { font-size: 15px; }
 }
 
 .perm-faq details { border-bottom: 1px solid var(--border); }
