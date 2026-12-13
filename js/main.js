@@ -194,6 +194,11 @@ document.addEventListener('DOMContentLoaded', function () {
           if (result.ok) {
             quoteForm.style.display = 'none';
             confirmBox.classList.add('visible');
+            // Lead count for Google Analytics (via Tag Manager). Only the
+            // service picked goes along, never the customer's details.
+            var picked = quoteForm.querySelector('[name="serviceType"]:checked');
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({ event: 'quote_submitted', service_type: picked ? picked.value : '' });
           } else {
             var message = (result.data && result.data.error)
               ? result.data.error
@@ -226,6 +231,14 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
   }
+
+  /* ---------- Phone taps count as leads too (Google Analytics via Tag Manager) ---------- */
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+    if (!link) return;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'phone_click', page_path: location.pathname });
+  });
 
   /* ---------- Lightbox (click any job photo to view full size) ---------- */
   var lightboxImages = document.querySelectorAll(

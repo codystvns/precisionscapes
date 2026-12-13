@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /crm-preview/
 
 Sitemap: https://thelightboss.com/sitemap.xml
