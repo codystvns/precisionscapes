@@ -452,6 +452,13 @@ h1 .eyebrow { display: flex; width: fit-content; line-height: 1.4; }
 @media (max-width: 1024px) { .video-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 760px) { .video-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px) { .video-grid { grid-template-columns: 1fr; } }
+/* Two clips on the Permanent Lights page: keep them side by side and
+   narrow so tall phone videos don't fill the screen on PC. */
+.video-grid--pair {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 620px;
+  margin-left: auto; margin-right: auto;
+}
 .video-card {
   position: relative;
   aspect-ratio: 9 / 16;
