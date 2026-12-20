@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  bindPills(serviceTypeGroup, 'service', ['lights', 'permanent', 'both', 'other'], updateConditionalFields);
+  bindPills(serviceTypeGroup, 'service', ['lights', 'permanent', 'landscape', 'both', 'other'], updateConditionalFields);
   bindPills(packageGroup, 'package', ['essential', 'signature', 'not-sure']);
 
   var financingBox = document.getElementById('financing');
