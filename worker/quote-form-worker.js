@@ -1,8 +1,8 @@
 /**
  * The Light Boss — quote form backend.
  *
- * Receives the quote form submission (multipart/form-data, including any
- * optional photos/video), and emails it straight to Jacob's real inbox using
+ * Receives the quote form submission (name, phone, service), and emails it
+ * straight to Jacob's real inbox using
  * Cloudflare's Email Service Workers binding (env.QUOTE_EMAIL). No third
  * party ever touches the data — Cloudflare sends it directly, and nothing
  * is stored anywhere.
@@ -24,9 +24,13 @@ const ALLOWED_ORIGINS = [
 const TO_ADDRESS = "jplatano33@gmail.com"; // Jacob's real inbox
 const FROM_ADDRESS = "quotes@thelightboss.com";
 
-const MAX_FILES = 4;
-const MAX_FILE_BYTES = 1.5 * 1024 * 1024; // 1.5MB per file
-const MAX_TOTAL_BYTES = 3 * 1024 * 1024; // keep the whole message safely under the 5MB cap
+// Form values -> what Jacob reads in the email.
+const SERVICE_LABELS = {
+  landscape: "Landscape lighting",
+  permanent: "Permanent lighting",
+  lights: "Seasonal holiday lighting",
+  other: "Other",
+};
 
 function corsHeaders(requestOrigin) {
   const origin = ALLOWED_ORIGINS.includes(requestOrigin) ? requestOrigin : ALLOWED_ORIGINS[0];
@@ -78,43 +82,18 @@ function fieldLine(label, value) {
   return v ? `${label}: ${v}\n` : "";
 }
 
-function buildEmailBody(form, fileCount) {
-  const fullName = stripControlChars(form.get("fullName")) || "(not provided)";
-  const serviceType = stripControlChars(form.get("serviceType")) || "(not specified)";
+function buildEmailBody(form) {
+  const fullName = stripControlChars(form.get("fullName"));
+  const service = SERVICE_LABELS[stripControlChars(form.get("serviceType"))] || "(not specified)";
 
   let body = "New quote request from the website\n";
   body += "==========================================\n\n";
-  body += fieldLine("Name", form.get("fullName"));
+  body += fieldLine("Name", fullName);
   body += fieldLine("Phone", form.get("phone"));
-  body += fieldLine("Email", form.get("email"));
-  body += fieldLine("Address", form.get("address"));
-  body += fieldLine("Interested in", form.get("serviceType"));
-  body += fieldLine("Interested in financing", form.get("financing") === "yes" ? "Yes" : "");
-
-  if (serviceType === "lights" || serviceType === "permanent" || serviceType === "both") {
-    body += "\n-- Lights details --\n";
-    if (serviceType !== "lights") body += fieldLine("Permanent lights system", form.get("permanentPackage"));
-    body += fieldLine("Property type", form.get("lightsPropertyType"));
-    body += fieldLine("Home height", form.get("lightsStories"));
-    body += fieldLine("Roofline material", form.get("lightsRoofType"));
-    body += fieldLine("Approx. roofline length", form.get("lightsRooflineLength"));
-    body += fieldLine("Areas to light", form.get("lightsAreas"));
-    body += fieldLine("Color/style preference", form.get("lightsColorStyle"));
-    body += fieldLine("Budget range", form.get("lightsBudget"));
-  }
-
-  body += fieldLine("\nHow they heard about us", form.get("hearAbout"));
-  body += fieldLine("Referred by", form.get("referredBy"));
-  const details = (form.get("details") || "").toString().trim();
-  if (details) {
-    body += `\nDetails:\n${details}\n`;
-  }
-  body += fileCount
-    ? `\n${fileCount} photo(s)/video(s) attached to this email.\n`
-    : "\nNo photos attached.\n";
+  body += fieldLine("Interested in", service);
   body += "\n---\nSent automatically from The Light Boss website quote form.\n";
 
-  return { body, subject: `New Quote Request — ${String(fullName).trim()} (${String(serviceType).trim()})` };
+  return { body, subject: `New Quote Request — ${fullName} (${service})` };
 }
 
 export default {
@@ -151,38 +130,11 @@ export default {
 
     const fullName = (form.get("fullName") || "").toString().trim();
     const phone = (form.get("phone") || "").toString().trim();
-    const address = (form.get("address") || "").toString().trim();
-    if (!fullName || !phone || !address) {
+    if (!fullName || !phone) {
       return json({ ok: false, error: "Missing required fields" }, 400, origin);
     }
 
-    const rawFiles = form.getAll("photos").filter((f) => f && typeof f === "object" && "arrayBuffer" in f && f.size > 0);
-    if (rawFiles.length > MAX_FILES) {
-      return json({ ok: false, error: `Please attach ${MAX_FILES} files or fewer.` }, 400, origin);
-    }
-    let total = 0;
-    for (const f of rawFiles) {
-      if (f.size > MAX_FILE_BYTES) {
-        return json({ ok: false, error: `"${f.name}" is too large. Please keep each file under 1.5MB.` }, 400, origin);
-      }
-      total += f.size;
-    }
-    if (total > MAX_TOTAL_BYTES) {
-      return json({ ok: false, error: "Those files are too large all together. Please attach fewer or smaller files." }, 400, origin);
-    }
-
-    const attachments = [];
-    for (const f of rawFiles) {
-      const safeName = (f.name || "attachment").replace(/[^A-Za-z0-9._-]/g, "_");
-      attachments.push({
-        filename: safeName,
-        content: await f.arrayBuffer(),
-        type: f.type || "application/octet-stream",
-        disposition: "attachment",
-      });
-    }
-
-    const { body, subject } = buildEmailBody(form, rawFiles.length);
+    const { body, subject } = buildEmailBody(form);
 
     try {
       await env.QUOTE_EMAIL.send({
@@ -190,7 +142,6 @@ export default {
         from: FROM_ADDRESS,
         subject,
         text: body,
-        attachments: attachments.length ? attachments : undefined,
       });
     } catch (e) {
       return json({ ok: false, error: "Could not send the email: " + (e && e.message ? e.message : String(e)) }, 502, origin);

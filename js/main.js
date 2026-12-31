@@ -45,24 +45,12 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  /* ---------- Radio pills (quote form service type and permanent package) ---------- */
+  /* ---------- Radio pills (quote form service type) ---------- */
   var serviceTypeGroup = document.getElementById('serviceTypeGroup');
-  var packageGroup = document.getElementById('packageGroup');
-  var lightsFields = document.getElementById('lightsFields');
-  var packageFields = document.getElementById('packageFields');
-  var lightsSeasonNote = document.getElementById('lightsSeasonNote');
-
-  function updateConditionalFields(value) {
-    if (!lightsFields) return;
-    lightsFields.classList.toggle('visible', value === 'lights' || value === 'permanent' || value === 'both');
-    if (packageFields) packageFields.classList.toggle('visible', value === 'permanent' || value === 'both');
-    // The Dec 15 booking cutoff only applies to Christmas lights.
-    if (lightsSeasonNote) lightsSeasonNote.style.display = (value === 'permanent') ? 'none' : '';
-  }
 
   // Makes a group of .radio-pill labels act as one radio choice.
-  // Links like quote.html?service=permanent&package=signature pre-pick a pill.
-  function bindPills(group, param, allowed, onPick) {
+  // Links like quote.html?service=permanent pre-pick a pill.
+  function bindPills(group, param, allowed) {
     if (!group) return;
     var pills = group.querySelectorAll('.radio-pill');
     pills.forEach(function (pill) {
@@ -71,7 +59,6 @@ document.addEventListener('DOMContentLoaded', function () {
         pill.classList.add('checked');
         var input = pill.querySelector('input');
         if (input) input.checked = true;
-        if (onPick) onPick(pill.getAttribute('data-value'));
       });
     });
     var preset = new URLSearchParams(window.location.search).get(param);
@@ -80,70 +67,11 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  bindPills(serviceTypeGroup, 'service', ['lights', 'permanent', 'landscape', 'both', 'other'], updateConditionalFields);
-  bindPills(packageGroup, 'package', ['essential', 'signature', 'not-sure']);
-
-  var financingBox = document.getElementById('financing');
-  if (financingBox && new URLSearchParams(window.location.search).get('financing') === 'yes') {
-    financingBox.checked = true;
-  }
-
-  /* ---------- Fake file upload preview (no files ever leave the browser) ---------- */
-  var uploadZone = document.getElementById('uploadZone');
-  var fileInput = document.getElementById('fileInput');
-  var uploadPreview = document.getElementById('uploadPreview');
-
-  function renderFilePreviews(fileList) {
-    if (!uploadPreview) return;
-    uploadPreview.innerHTML = '';
-    Array.prototype.forEach.call(fileList, function (file) {
-      var thumb = document.createElement('div');
-      thumb.className = 'thumb';
-      if (file.type && file.type.indexOf('image') === 0) {
-        var img = document.createElement('img');
-        img.src = URL.createObjectURL(file);
-        img.alt = file.name;
-        thumb.appendChild(img);
-      } else {
-        thumb.style.display = 'flex';
-        thumb.style.alignItems = 'center';
-        thumb.style.justifyContent = 'center';
-        thumb.style.fontSize = '11px';
-        thumb.style.padding = '4px';
-        thumb.style.textAlign = 'center';
-        thumb.style.color = 'var(--text-muted)';
-        thumb.textContent = file.name.length > 14 ? file.name.slice(0, 12) + '…' : file.name;
-      }
-      uploadPreview.appendChild(thumb);
-    });
-  }
-
-  if (uploadZone && fileInput) {
-    uploadZone.addEventListener('click', function () { fileInput.click(); });
-    uploadZone.addEventListener('dragover', function (e) {
-      e.preventDefault();
-      uploadZone.classList.add('dragover');
-    });
-    uploadZone.addEventListener('dragleave', function () {
-      uploadZone.classList.remove('dragover');
-    });
-    uploadZone.addEventListener('drop', function (e) {
-      e.preventDefault();
-      uploadZone.classList.remove('dragover');
-      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
-        fileInput.files = e.dataTransfer.files;
-        renderFilePreviews(e.dataTransfer.files);
-      }
-    });
-    fileInput.addEventListener('change', function () {
-      renderFilePreviews(fileInput.files);
-    });
-  }
+  bindPills(serviceTypeGroup, 'service', ['landscape', 'permanent', 'lights', 'other']);
 
   /* ---------- Quote form: real submission to the Cloudflare Worker ----------
-     Posts the form as multipart/form-data (so photo/video attachments ride
-     along) to the precisionscapes-quote-form Worker, which emails it
-     straight to Jacob's inbox. No third party ever touches the data. */
+     Posts the form to the precisionscapes-quote-form Worker, which emails
+     it straight to Jacob's inbox. No third party ever touches the data. */
   var QUOTE_ENDPOINT = 'https://precisionscapes-quote-form.codystvns.workers.dev';
 
   var quoteForm = document.getElementById('quoteForm');
@@ -156,6 +84,16 @@ document.addEventListener('DOMContentLoaded', function () {
       e.preventDefault();
       if (!quoteForm.checkValidity()) {
         quoteForm.reportValidity();
+        return;
+      }
+
+      // The service pills hide their radio inputs, so the browser can't
+      // flag a missing pick itself.
+      if (!quoteForm.querySelector('[name="serviceType"]:checked')) {
+        if (quoteFormError) {
+          quoteFormError.textContent = 'Please pick the service you\'re interested in.';
+          quoteFormError.style.display = 'block';
+        }
         return;
       }
 

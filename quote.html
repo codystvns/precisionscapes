@@ -84,161 +84,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
           </div>
 
+          <div class="form-row">
+            <div class="field">
+              <label for="fullName">Name</label>
+              <input type="text" id="fullName" name="fullName" placeholder="First and last name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000" autocomplete="tel" required>
+            </div>
+          </div>
+
           <div class="field">
             <label>What service are you interested in?</label>
             <div class="radio-group" id="serviceTypeGroup">
-              <label class="radio-pill" data-value="lights">
-                <input type="radio" name="serviceType" value="lights"> Christmas lighting
+              <label class="radio-pill" data-value="landscape">
+                <input type="radio" name="serviceType" value="landscape"> Landscape lighting
               </label>
               <label class="radio-pill" data-value="permanent">
                 <input type="radio" name="serviceType" value="permanent"> Permanent lighting
               </label>
-              <label class="radio-pill" data-value="both">
-                <input type="radio" name="serviceType" value="both"> Both
-              </label>
-              <label class="radio-pill" data-value="landscape">
-                <input type="radio" name="serviceType" value="landscape"> Landscape lighting
+              <label class="radio-pill" data-value="lights">
+                <input type="radio" name="serviceType" value="lights"> Seasonal holiday lighting
               </label>
               <label class="radio-pill" data-value="other">
-                <input type="radio" name="serviceType" value="other"> Something Else
+                <input type="radio" name="serviceType" value="other"> Other
               </label>
             </div>
-          </div>
-
-          <div class="field conditional-block" id="packageFields">
-            <label>Which permanent lighting package interests you?</label>
-            <div class="radio-group" id="packageGroup">
-              <label class="radio-pill" data-value="essential">
-                <input type="radio" name="permanentPackage" value="essential"> Essential &mdash; Govee Pro
-              </label>
-              <label class="radio-pill" data-value="signature">
-                <input type="radio" name="permanentPackage" value="signature"> Signature &mdash; Iron Peak
-              </label>
-              <label class="radio-pill" data-value="not-sure">
-                <input type="radio" name="permanentPackage" value="not-sure"> Not sure &mdash; Help me decide
-              </label>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="field">
-              <label for="fullName">Full name</label>
-              <input type="text" id="fullName" name="fullName" placeholder="First and last name" required>
-            </div>
-            <div class="field">
-              <label for="phone">Phone number</label>
-              <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000" required>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="field">
-              <label for="email">Email address</label>
-              <input type="email" id="email" name="email" placeholder="you@example.com">
-            </div>
-            <div class="field">
-              <label for="address">Installation address</label>
-              <input type="text" id="address" name="address" placeholder="Street address, city, ZIP" required>
-            </div>
-          </div>
-
-
-          <!-- Lights conditional fields (Christmas and permanent) -->
-          <div class="conditional-block" id="lightsFields">
-            <div class="form-row">
-              <div class="field">
-                <label for="lightsPropertyType">Property Type</label>
-                <select id="lightsPropertyType" name="lightsPropertyType">
-                  <option value="residential">Residential</option>
-                  <option value="commercial">Commercial</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="lightsStories">Home Height</label>
-                <select id="lightsStories" name="lightsStories">
-                  <option value="">Select one</option>
-                  <option value="one-story">One Story</option>
-                  <option value="two-story">Two Story</option>
-                  <option value="other">Other / Mixed</option>
-                </select>
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="field">
-                <label for="lightsRoofType">Roofline Material (optional)</label>
-                <select id="lightsRoofType" name="lightsRoofType">
-                  <option value="">Select one</option>
-                  <option value="shingle">Shingle</option>
-                  <option value="metal">Metal</option>
-                  <option value="tile">Tile</option>
-                  <option value="other">Other / Not Sure</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="lightsRooflineLength">Approx. Roofline Length (optional)</label>
-                <input type="text" id="lightsRooflineLength" name="lightsRooflineLength" placeholder="e.g. 150 linear feet, or not sure">
-              </div>
-            </div>
-            <div class="field">
-              <label for="lightsAreas">Areas To Light</label>
-              <input type="text" id="lightsAreas" name="lightsAreas" placeholder="e.g. roofline (which sides), trees, bushes, driveway outline">
-            </div>
-            <div class="form-row">
-              <div class="field">
-                <label for="lightsColorStyle">Color &amp; Style Preference (optional)</label>
-                <input type="text" id="lightsColorStyle" name="lightsColorStyle" placeholder="e.g. warm white, multicolor, red &amp; white">
-              </div>
-              <div class="field">
-                <label for="lightsBudget">Budget Range (optional)</label>
-                <input type="text" id="lightsBudget" name="lightsBudget">
-              </div>
-            </div>
-            <ul class="check-list" style="margin-top:4px;margin-bottom:16px;">
-              <li id="lightsSeasonNote">Christmas light booking for this season closes December 15th</li>
-              <li>A deposit is required to reserve your install date</li>
-            </ul>
-          </div>
-
-          <div class="field">
-            <label for="details">Additional details (optional)</label>
-            <textarea id="details" name="details" placeholder="Tell us about your lighting project..."></textarea>
-          </div>
-
-          <div class="field">
-            <label>Add photos of your home</label>
-            <div class="upload-zone" id="uploadZone">
-              <span>Click to add photos or drag them here</span>
-              <input type="file" id="fileInput" name="photos" accept="image/*,video/*" multiple>
-            </div>
-            <div class="upload-preview" id="uploadPreview"></div>
-            <p style="color:var(--text-muted);font-size:13px;margin-top:6px;">Optional. Up to 4 files, 1.5MB each.</p>
-          </div>
-
-          <div class="form-row">
-            <div class="field">
-              <label for="hearAbout">How Did You Hear About Us?</label>
-              <select id="hearAbout" name="hearAbout">
-                <option value="">Select one</option>
-                <option value="google">Google Search</option>
-                <option value="facebook">Facebook</option>
-                <option value="instagram">Instagram</option>
-                <option value="referral">Friend / Referral</option>
-                <option value="saw-work">Saw Our Work In The Area</option>
-                <option value="returning">Returning Customer</option>
-                <option value="other">Other</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="referredBy">Referred By (optional)</label>
-              <input type="text" id="referredBy" name="referredBy" placeholder="Friend's name, for the $100 referral discount">
-            </div>
-          </div>
-
-          <div class="field">
-            <label class="check-field" for="financing">
-              <input type="checkbox" id="financing" name="financing" value="yes">
-              <span>I'm interested in financing through Affirm</span>
-            </label>
           </div>
 
           <div class="price-note" style="margin-bottom:20px;">
@@ -318,6 +190,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <a href="tel:19564087975" class="sticky-call">📞 Call Now — (956) 408-7975</a>
 
-<script src="js/main.js?v=20261220"></script>
+<script src="js/main.js?v=20261231"></script>
 </body>
 </html>
